@@ -31,8 +31,19 @@ export function cssForRecipe(root: Root, prefix: string, recipe: string): string
   const out = root.clone()
   const recipeClass = new RegExp(`\\.${prefix}-${recipe}(?![\\w-])|\\.${prefix}-${recipe}--`)
   out.walkRules((rule) => {
+    // Keyframe steps (`from`, `to`, `50%`) belong to their @keyframes, kept below.
+    if (rule.parent?.type === 'atrule' && /keyframes$/.test((rule.parent as { name: string }).name)) return
     const isTokens = rule.selector.includes(':root')
     if (!isTokens && !recipeClass.test(rule.selector)) rule.remove()
+  })
+  // Drop @keyframes no kept rule animates, then at-rules (e.g. @media) left empty.
+  const css = out.toString()
+  out.walkAtRules(/keyframes$/, (rule) => {
+    const used = new RegExp(`animation(-name)?:[^;]*\\b${rule.params}\\b`).test(css)
+    if (!used) rule.remove()
+  })
+  out.walkAtRules((rule) => {
+    if (rule.nodes && rule.nodes.length === 0) rule.remove()
   })
   return out.toString().trim() + '\n'
 }

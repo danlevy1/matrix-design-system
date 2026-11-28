@@ -2,27 +2,122 @@
 layout: ../../layouts/Layout.astro
 title: Button
 ---
-import { Playground, VariantGrid } from '../../components/Playground'
+import {
+  Playground,
+  VariantGrid,
+  SizeGrid,
+  IconExamples,
+  LoadingExamples,
+  DisabledExamples,
+  AsChildExamples,
+  FullWidthExample,
+} from '../../components/Playground'
 import { ArtifactPreview } from '../../components/ArtifactPreview'
 import buttonSource from '@matrix/artifacts/components/Button.jsx?raw'
 import { withBase } from '../../lib/url'
 
 # Button
 
-Triggers an action. Use one `primary` button per view for the main action, `secondary` for alternatives, and `ghost` for low-emphasis actions.
+Triggers an action. Built on the patterns of Radix (`asChild`), Base UI (`focusableWhenDisabled`), React Aria (pending state that keeps focus) and shadcn (variant classes and `data-slot`), with [Lucide](https://lucide.dev) icons.
 
 <Playground client:load />
+
+## Variants and tones
+
+Two independent axes. **`variant`** sets emphasis, from `solid` (highest) to `link` (lowest). **`tone`** sets meaning: `accent` for the brand action, `neutral` for everyday actions, `danger` for destructive ones. Every pair works.
+
+<VariantGrid client:visible />
+
+Use one `solid` button per view for the main action. Use `outline` or `soft` for alternatives, `ghost` for toolbars and dense UI, and `link` inside running text.
+
+## Sizes
+
+`xs`, `sm`, `md` (default) and `lg`. Size also sets the icon size.
+
+<SizeGrid client:visible />
+
+## Icons
+
+Pass any Lucide icon as `startIcon` or `endIcon`. For a square, icon-only button, set `iconOnly`, put the icon in `children`, and give it an `aria-label`. In development, the button warns if the label is missing. Don't set a `size` on the icon; the button sizes it.
+
+<IconExamples client:visible />
+
+```tsx
+import { Plus, Trash2 } from 'lucide-react'
+
+<Button startIcon={<Plus />}>New project</Button>
+<Button variant="ghost" tone="neutral" iconOnly aria-label="Delete">
+  <Trash2 />
+</Button>
+```
+
+## Loading
+
+`loading` shows a spinner and ignores presses. The button keeps its width, its focus and its accessible name, and sets `aria-busy`. It is not natively disabled, so keyboard users don't lose their place. Without `loadingText`, the spinner sits over the hidden label. With `loadingText`, the text replaces the label and the spinner goes at `spinnerPlacement`. Click a button to try it.
+
+<LoadingExamples client:visible />
+
+```tsx
+<Button loading={saving} loadingText="Saving…" onClick={save}>Save changes</Button>
+```
+
+## Disabled
+
+`disabled` uses the native attribute by default, which removes the button from the tab order. Add `focusableWhenDisabled` to use `aria-disabled` instead. The button stays focusable, so screen-reader users can find it and it can still show a tooltip, but presses are ignored and forms aren't submitted.
+
+<DisabledExamples client:visible />
+
+## Links and custom elements (`asChild`)
+
+`asChild` renders your single child element (an `<a>`, a router `<Link>`, …) with the button's styles, behaviour, icons and loading state. Props and event handlers are merged, and refs are composed. A disabled `asChild` link gets `aria-disabled` and `tabIndex={-1}`, and clicks on it are blocked.
+
+<AsChildExamples client:visible />
+
+```tsx
+<Button asChild variant="outline" tone="neutral" endIcon={<ExternalLink />}>
+  <a href="https://lucide.dev">Lucide icons</a>
+</Button>
+```
+
+Need button styles on an element you can't wrap? Use `buttonStyles({ variant, tone, size })` to get the class names.
+
+## Full width
+
+<FullWidthExample client:visible />
 
 ## Props
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `variant` | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `variant` | `'solid' \| 'soft' \| 'outline' \| 'ghost' \| 'link'` | `'solid'` |
+| `tone` | `'accent' \| 'neutral' \| 'danger'` | `'accent'` |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` |
+| `startIcon` | `ReactNode` | — |
+| `endIcon` | `ReactNode` | — |
+| `iconOnly` | `boolean` | `false` |
+| `fullWidth` | `boolean` | `false` |
+| `loading` | `boolean` | `false` |
+| `loadingText` | `ReactNode` | — |
+| `spinnerPlacement` | `'start' \| 'end'` | `'start'` |
+| `spinner` | `ReactNode` | Lucide `LoaderCircle` |
 | `disabled` | `boolean` | `false` |
+| `focusableWhenDisabled` | `boolean` | `false` |
+| `asChild` | `boolean` | `false` |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` |
 
 The React version also accepts every native `<button>` attribute and forwards its `ref`.
+
+## Styling hooks
+
+Every button carries `data-slot="button"`, `data-variant`, `data-tone` and `data-size`. It also carries `data-disabled` when disabled and `data-loading` when loading. Its inner parts are `[data-slot=spinner]` and, while loading, `[data-slot=content]`.
+
+## Accessibility
+
+- Renders a native `<button type="button">`, so Enter and Space work and the button never submits a form by accident.
+- Focus ring on `:focus-visible` only, coloured by tone.
+- Hover styles apply only on devices that can hover, so taps on touch screens don't leave a stuck hover state.
+- Loading and focusable-disabled buttons use `aria-disabled` and stay focusable. Loading also sets `aria-busy`.
+- Icons and spinners are `aria-hidden`. Icon-only buttons need `aria-label`.
 
 ## React
 
@@ -30,15 +125,15 @@ The React version also accepts every native `<button>` attribute and forwards it
 import { Button } from '@matrix/react'
 import '@matrix/react/styles.css'
 
-<Button variant="secondary" size="sm" onClick={save}>Save</Button>
+<Button variant="outline" tone="neutral" size="sm" onClick={save}>Save</Button>
 ```
 
-<VariantGrid client:visible />
+`lucide-react` ships with `@matrix/react` for the default spinner. Install it in your app too to use Lucide icons: `pnpm add lucide-react`.
 
 ## Artifact
 
-The same button as a single `.jsx` file that imports only `react`, with its CSS inlined. Rendered below in an isolated frame, just like a chat artifact.
+The same button as a single `.jsx` file that imports only `react`, with its CSS and spinner inlined. It is rendered below in an isolated frame, as in a chat artifact. In Claude artifacts, `lucide-react` is available for icons.
 
-<ArtifactPreview client:visible src={withBase('/preview/button')} source={buttonSource} fileName="Button.jsx" height={230} />
+<ArtifactPreview client:visible src={withBase('/preview/button')} source={buttonSource} fileName="Button.jsx" height={300} />
 
 See <a href={withBase('/artifacts')}>Artifacts</a> for how to give these components to Claude, ChatGPT or Gemini.

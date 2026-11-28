@@ -14,26 +14,46 @@
     --mx-colors-gray-100: #eef0f0;
     --mx-colors-gray-200: #dde1e1;
     --mx-colors-gray-300: #c3c9c9;
+    --mx-colors-gray-400: #9aa3a3;
     --mx-colors-gray-500: #6b7575;
+    --mx-colors-gray-600: #525b5b;
     --mx-colors-gray-700: #3a4242;
+    --mx-colors-gray-800: #262d2d;
     --mx-colors-gray-900: #151a1a;
     --mx-colors-green-50: #ebfbf1;
     --mx-colors-green-100: #d0f5df;
+    --mx-colors-green-200: #a6ebc3;
+    --mx-colors-green-300: #6fdc9f;
     --mx-colors-green-400: #3ccf7d;
     --mx-colors-green-500: #16b364;
     --mx-colors-green-600: #0e9150;
     --mx-colors-green-700: #0c7242;
+    --mx-colors-green-800: #0b5a36;
+    --mx-colors-red-50: #fef2f2;
+    --mx-colors-red-100: #fee2e2;
+    --mx-colors-red-200: #fecaca;
+    --mx-colors-red-300: #fca5a5;
+    --mx-colors-red-400: #f87171;
+    --mx-colors-red-600: #dc2626;
+    --mx-colors-red-700: #b91c1c;
+    --mx-colors-red-800: #991b1b;
     --mx-fonts-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mx-fonts-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mx-font-sizes-xs: 0.75rem;
     --mx-font-sizes-sm: 0.875rem;
     --mx-font-sizes-md: 1rem;
     --mx-font-sizes-lg: 1.125rem;
     --mx-font-weights-medium: 500;
     --mx-font-weights-semibold: 600;
     --mx-line-heights-none: 1;
+    --mx-sizes-4: 1rem;
+    --mx-sizes-5: 1.25rem;
+    --mx-sizes-7: 1.75rem;
     --mx-sizes-8: 2rem;
     --mx-sizes-10: 2.5rem;
     --mx-sizes-12: 3rem;
+    --mx-sizes-3\.5: 0.875rem;
+    --mx-sizes-4\.5: 1.125rem;
     --mx-spacing-1: 0.25rem;
     --mx-spacing-2: 0.5rem;
     --mx-spacing-3: 0.75rem;
@@ -42,11 +62,16 @@
     --mx-spacing-6: 1.5rem;
     --mx-spacing-8: 2rem;
     --mx-spacing-10: 2.5rem;
+    --mx-spacing-0\.5: 0.125rem;
     --mx-spacing-1\.5: 0.375rem;
+    --mx-spacing-2\.5: 0.625rem;
+    --mx-spacing-3\.5: 0.875rem;
     --mx-radii-sm: 0.25rem;
     --mx-radii-md: 0.5rem;
     --mx-radii-lg: 0.75rem;
     --mx-durations-fast: 120ms;
+    --mx-durations-spin: 700ms;
+    --mx-easings-standard: cubic-bezier(0.2, 0, 0, 1);
     --mx-breakpoints-sm: 640px;
     --mx-sizes-breakpoint-sm: 640px;
     --mx-breakpoints-md: 768px;
@@ -68,22 +93,57 @@
     --mx-colors-accent-subtle: var(--mx-colors-green-50);
     --mx-colors-accent-subtle-hover: var(--mx-colors-green-100);
     --mx-colors-accent-ring: var(--mx-colors-green-400);
+    --mx-colors-accent-solid: var(--mx-colors-green-600);
+    --mx-colors-accent-solid-hover: var(--mx-colors-green-700);
+    --mx-colors-accent-solid-active: var(--mx-colors-green-800);
+    --mx-colors-accent-solid-fg: var(--mx-colors-white);
+    --mx-colors-accent-soft: var(--mx-colors-green-100);
+    --mx-colors-accent-soft-hover: var(--mx-colors-green-200);
+    --mx-colors-accent-border: var(--mx-colors-green-300);
+    --mx-colors-neutral-solid: var(--mx-colors-gray-900);
+    --mx-colors-neutral-solid-hover: var(--mx-colors-gray-800);
+    --mx-colors-neutral-solid-active: var(--mx-colors-gray-700);
+    --mx-colors-neutral-solid-fg: var(--mx-colors-white);
+    --mx-colors-neutral-subtle: var(--mx-colors-gray-50);
+    --mx-colors-neutral-soft: var(--mx-colors-gray-100);
+    --mx-colors-neutral-soft-hover: var(--mx-colors-gray-200);
+    --mx-colors-neutral-text: var(--mx-colors-gray-900);
+    --mx-colors-neutral-border: var(--mx-colors-gray-300);
+    --mx-colors-neutral-ring: var(--mx-colors-gray-500);
+    --mx-colors-danger-solid: var(--mx-colors-red-600);
+    --mx-colors-danger-solid-hover: var(--mx-colors-red-700);
+    --mx-colors-danger-solid-active: var(--mx-colors-red-800);
+    --mx-colors-danger-solid-fg: var(--mx-colors-white);
+    --mx-colors-danger-subtle: var(--mx-colors-red-50);
+    --mx-colors-danger-soft: var(--mx-colors-red-100);
+    --mx-colors-danger-soft-hover: var(--mx-colors-red-200);
+    --mx-colors-danger-text: var(--mx-colors-red-700);
+    --mx-colors-danger-border: var(--mx-colors-red-300);
+    --mx-colors-danger-ring: var(--mx-colors-red-400);
+  }
+  @keyframes mx-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 }
 @layer recipes {
   @layer base {
     .mx-button {
-      --transition-prop: background-color, border-color, color;
+      --transition-prop: background-color, border-color, color, opacity, text-decoration-color;
       --transition-duration: var(--mx-durations-fast);
-      gap: var(--mx-spacing-2);
-      border-radius: var(--mx-radii-md);
+      --transition-easing: var(--mx-easings-standard);
       border-width: 1px;
       border-style: solid;
       border-color: var(--mx-colors-transparent);
       text-decoration: none;
+      outline: 2px solid transparent;
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle;
       font-family: var(--mx-fonts-body);
       font-weight: var(--mx-font-weights-semibold);
       line-height: var(--mx-line-heights-none);
@@ -91,63 +151,200 @@
       -webkit-user-select: none;
       user-select: none;
       white-space: nowrap;
-      transition-property: background-color, border-color, color;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      outline-offset: 2px;
+      transition-property: background-color, border-color, color, opacity, text-decoration-color;
       transition-duration: var(--mx-durations-fast);
+      transition-timing-function: var(--mx-easings-standard);
+    }
+    .mx-button svg {
+      flex-shrink: 0;
+      pointer-events: none;
+      width: var(--mx-button-icon-size);
+      height: var(--mx-button-icon-size);
     }
     .mx-button:focus-visible {
       outline-width: 2px;
       outline-style: solid;
-      outline-color: var(--mx-colors-accent-ring);
+      outline-color: var(--mx-button-ring);
       outline-offset: 2px;
     }
-    .mx-button:disabled {
+    .mx-button:disabled, .mx-button[aria-disabled=true]:not([data-loading]) {
       opacity: 0.5;
       cursor: not-allowed;
     }
+    .mx-button[data-loading] {
+      cursor: progress;
+    }
+    .mx-button [data-slot=content] {
+      gap: inherit;
+      display: inline-flex;
+      align-items: center;
+    }
+    .mx-button[data-loading] > [data-slot=content] {
+      opacity: 0;
+    }
+    .mx-button [data-slot=spinner] {
+      animation: mx-spin var(--mx-durations-spin) linear infinite;
+      display: inline-flex;
+    }
+    .mx-button > [data-slot=spinner][data-placement=center] {
+      inset: 0;
+      margin: auto;
+      position: absolute;
+      width: var(--mx-button-icon-size);
+      height: var(--mx-button-icon-size);
+    }
   }
   @layer variants {
-    .mx-button--variant_primary {
-      background: var(--mx-colors-accent-default);
-      color: var(--mx-colors-accent-fg);
+    .mx-button--variant_solid {
+      background: var(--mx-button-solid);
+      color: var(--mx-button-solid-fg);
     }
-    .mx-button--variant_primary:hover:not(:disabled) {
-      background: var(--mx-colors-accent-hover);
+    .mx-button--variant_solid:active:not(:disabled, [aria-disabled=true], [data-loading]) {
+      background: var(--mx-button-solid-active);
     }
-    .mx-button--variant_secondary {
+    .mx-button--variant_soft {
+      background: var(--mx-button-soft);
+      color: var(--mx-button-text);
+    }
+    .mx-button--variant_soft:active:not(:disabled, [aria-disabled=true], [data-loading]) {
+      background: var(--mx-button-soft-hover);
+    }
+    .mx-button--variant_outline {
       background: var(--mx-colors-surface-default);
-      border-color: var(--mx-colors-border-default);
-      color: var(--mx-colors-fg-default);
+      border-color: var(--mx-button-border);
+      color: var(--mx-button-text);
     }
-    .mx-button--variant_secondary:hover:not(:disabled) {
-      background: var(--mx-colors-surface-hover);
-    }
-    .mx-button--variant_secondary:active:not(:disabled) {
-      background: var(--mx-colors-surface-active);
+    .mx-button--variant_outline:active:not(:disabled, [aria-disabled=true], [data-loading]) {
+      background: var(--mx-button-soft);
     }
     .mx-button--variant_ghost {
       background: var(--mx-colors-transparent);
-      color: var(--mx-colors-accent-text);
+      color: var(--mx-button-text);
     }
-    .mx-button--variant_ghost:hover:not(:disabled) {
-      background: var(--mx-colors-accent-subtle);
+    .mx-button--variant_ghost:active:not(:disabled, [aria-disabled=true], [data-loading]) {
+      background: var(--mx-button-soft-hover);
     }
-    .mx-button--variant_ghost:active:not(:disabled) {
-      background: var(--mx-colors-accent-subtle-hover);
+    .mx-button--variant_link {
+      background: var(--mx-colors-transparent);
+      color: var(--mx-button-text);
+      text-decoration-line: underline;
+      text-decoration-color: var(--mx-colors-transparent);
+      text-underline-offset: 0.2em;
+    }
+    .mx-button--variant_link:active:not(:disabled, [aria-disabled=true], [data-loading]) {
+      text-decoration-color: currentColor;
+    }
+    .mx-button--tone_accent {
+      --mx-button-solid: var(--mx-colors-accent-solid);
+      --mx-button-solid-hover: var(--mx-colors-accent-solid-hover);
+      --mx-button-solid-active: var(--mx-colors-accent-solid-active);
+      --mx-button-solid-fg: var(--mx-colors-accent-solid-fg);
+      --mx-button-subtle: var(--mx-colors-accent-subtle);
+      --mx-button-soft: var(--mx-colors-accent-soft);
+      --mx-button-soft-hover: var(--mx-colors-accent-soft-hover);
+      --mx-button-text: var(--mx-colors-accent-text);
+      --mx-button-border: var(--mx-colors-accent-border);
+      --mx-button-ring: var(--mx-colors-accent-ring);
+    }
+    .mx-button--tone_neutral {
+      --mx-button-solid: var(--mx-colors-neutral-solid);
+      --mx-button-solid-hover: var(--mx-colors-neutral-solid-hover);
+      --mx-button-solid-active: var(--mx-colors-neutral-solid-active);
+      --mx-button-solid-fg: var(--mx-colors-neutral-solid-fg);
+      --mx-button-subtle: var(--mx-colors-neutral-subtle);
+      --mx-button-soft: var(--mx-colors-neutral-soft);
+      --mx-button-soft-hover: var(--mx-colors-neutral-soft-hover);
+      --mx-button-text: var(--mx-colors-neutral-text);
+      --mx-button-border: var(--mx-colors-neutral-border);
+      --mx-button-ring: var(--mx-colors-neutral-ring);
+    }
+    .mx-button--tone_danger {
+      --mx-button-solid: var(--mx-colors-danger-solid);
+      --mx-button-solid-hover: var(--mx-colors-danger-solid-hover);
+      --mx-button-solid-active: var(--mx-colors-danger-solid-active);
+      --mx-button-solid-fg: var(--mx-colors-danger-solid-fg);
+      --mx-button-subtle: var(--mx-colors-danger-subtle);
+      --mx-button-soft: var(--mx-colors-danger-soft);
+      --mx-button-soft-hover: var(--mx-colors-danger-soft-hover);
+      --mx-button-text: var(--mx-colors-danger-text);
+      --mx-button-border: var(--mx-colors-danger-border);
+      --mx-button-ring: var(--mx-colors-danger-ring);
+    }
+    .mx-button--size_xs {
+      --mx-button-height: var(--mx-sizes-7);
+      --mx-button-icon-size: var(--mx-sizes-3\.5);
+      padding-inline: var(--mx-spacing-2\.5);
+      gap: var(--mx-spacing-1);
+      border-radius: var(--mx-radii-sm);
+      font-size: var(--mx-font-sizes-xs);
+      height: var(--mx-button-height);
+      min-width: var(--mx-button-height);
     }
     .mx-button--size_sm {
+      --mx-button-height: var(--mx-sizes-8);
+      --mx-button-icon-size: var(--mx-sizes-4);
       padding-inline: var(--mx-spacing-3);
+      gap: var(--mx-spacing-1\.5);
+      border-radius: var(--mx-radii-md);
       font-size: var(--mx-font-sizes-sm);
-      height: var(--mx-sizes-8);
+      height: var(--mx-button-height);
+      min-width: var(--mx-button-height);
     }
     .mx-button--size_md {
+      --mx-button-height: var(--mx-sizes-10);
+      --mx-button-icon-size: var(--mx-sizes-4);
       padding-inline: var(--mx-spacing-4);
-      font-size: var(--mx-font-sizes-md);
-      height: var(--mx-sizes-10);
+      gap: var(--mx-spacing-2);
+      border-radius: var(--mx-radii-md);
+      font-size: var(--mx-font-sizes-sm);
+      height: var(--mx-button-height);
+      min-width: var(--mx-button-height);
     }
     .mx-button--size_lg {
-      padding-inline: var(--mx-spacing-6);
-      font-size: var(--mx-font-sizes-lg);
-      height: var(--mx-sizes-12);
+      --mx-button-height: var(--mx-sizes-12);
+      --mx-button-icon-size: var(--mx-sizes-5);
+      padding-inline: var(--mx-spacing-5);
+      gap: var(--mx-spacing-2);
+      border-radius: var(--mx-radii-lg);
+      font-size: var(--mx-font-sizes-md);
+      height: var(--mx-button-height);
+      min-width: var(--mx-button-height);
+    }
+    .mx-button--iconOnly_true {
+      padding-inline: 0;
+      width: var(--mx-button-height);
+    }
+    .mx-button--fullWidth_true {
+      width: 100%;
+    }
+    @media (hover: hover) {
+      .mx-button--variant_solid:hover:not(:active):not(:disabled, [aria-disabled=true], [data-loading]) {
+        background: var(--mx-button-solid-hover);
+      }
+      .mx-button--variant_soft:hover:not(:active):not(:disabled, [aria-disabled=true], [data-loading]) {
+        background: var(--mx-button-soft-hover);
+      }
+      .mx-button--variant_outline:hover:not(:active):not(:disabled, [aria-disabled=true], [data-loading]) {
+        background: var(--mx-button-subtle);
+      }
+      .mx-button--variant_ghost:hover:not(:active):not(:disabled, [aria-disabled=true], [data-loading]) {
+        background: var(--mx-button-soft);
+      }
+      .mx-button--variant_link:hover:not(:active):not(:disabled, [aria-disabled=true], [data-loading]) {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+  @layer compound_variants {
+    .mx-button--compound__variant_link {
+      padding-inline: 0;
+      border-width: 0;
+      border-radius: var(--mx-radii-sm);
+      height: auto;
+      min-width: auto;
     }
   }
 }
