@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Layout.astro
+title: Button
+---
+import { Playground, VariantGrid } from '../../components/Playground'
+import { ArtifactPreview } from '../../components/ArtifactPreview'
+import buttonSource from '@matrix/artifacts/components/Button.jsx?raw'
+
+# Button
+
+Triggers an action. Use one `primary` button per view for the main action, `secondary` for alternatives, and `ghost` for low-emphasis actions.
+
+<Playground client:load />
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'primary' \| 'secondary' \| 'ghost'` | `'primary'` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `disabled` | `boolean` | `false` |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` |
+
+The React version also accepts every native `<button>` attribute and forwards its `ref`.
+
+## React
+
+```tsx
+import { Button } from '@matrix/react'
+import '@matrix/react/styles.css'
+
+<Button variant="secondary" size="sm" onClick={save}>Save</Button>
+```
+
+<VariantGrid client:visible />
+
+## Artifact
+
+The same button as a single `.jsx` file that imports only `react`, with its CSS inlined. Rendered below in an isolated frame, just like a chat artifact.
+
+<ArtifactPreview client:visible src="/preview/button" source={buttonSource} fileName="Button.jsx" height={230} />
+
+See [Artifacts](/artifacts) for how to give these components to Claude, ChatGPT or Gemini.

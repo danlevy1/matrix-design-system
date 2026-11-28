@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { Button } from '@matrix/react'
+import { css } from '../../styled-system/css'
+
+const card = css({ borderWidth: '1px', borderColor: 'border.default', borderRadius: 'lg', p: '5' })
+---
+
+<Layout title="Overview">
+  <h1>Matrix Design System</h1>
+  <p>One set of tokens and recipes, shipped two ways.</p>
+
+  <div class={css({ display: 'grid', gridTemplateColumns: { base: '1fr', md: '1fr 1fr' }, gap: '4', my: '8' })}>
+    <section class={card}>
+      <h3 class={css({ mt: '0!' })}>@matrix/react</h3>
+      <p>A typed React library for your apps. Install from npm, import the stylesheet once.</p>
+      <Button size="sm" variant="secondary">Install below</Button>
+    </section>
+    <section class={card}>
+      <h3 class={css({ mt: '0!' })}>@matrix/artifacts</h3>
+      <p>Single-file components for chat artifacts in Claude, ChatGPT and Gemini. Only React required.</p>
+      <a href="/artifacts">Set up a chat assistant →</a>
+    </section>
+  </div>
+
+  <h2>How it fits together</h2>
+  <ul>
+    <li><code>@matrix/preset</code> — tokens, semantic tokens and recipes as a PandaCSS preset. The single source of truth.</li>
+    <li><code>@matrix/react</code> — React components styled by the preset's recipes; ships <code>styles.css</code>.</li>
+    <li><code>@matrix/artifacts</code> — the same recipes compiled to plain CSS and inlined into each <code>.jsx</code> file, plus an LLM kit and a Claude Skill.</li>
+  </ul>
+
+  <h2>Install the React library</h2>
+  <pre><code>pnpm add @matrix/react</code></pre>
+  <pre><code>{`import { Button } from '@matrix/react'
+import '@matrix/react/styles.css'`}</code></pre>
+  <p>Already using PandaCSS? Add <code>@matrix/preset</code> to your <code>presets</code> to get the same tokens in your own styles.</p>
+</Layout>

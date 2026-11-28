@@ -1,0 +1,7 @@
+node_modules
+dist
+styled-system
+.turbo
+.astro
+*.log
+.DS_Store
