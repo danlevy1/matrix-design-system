@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import { Button } from '@matrix/react'
 import { css } from '../../styled-system/css'
+import { withBase } from '../lib/url'
 
 const card = css({ borderWidth: '1px', borderColor: 'border.default', borderRadius: 'lg', p: '5' })
 ---
@@ -19,7 +20,7 @@ const card = css({ borderWidth: '1px', borderColor: 'border.default', borderRadi
     <section class={card}>
       <h3 class={css({ mt: '0!' })}>@matrix/artifacts</h3>
       <p>Single-file components for chat artifacts in Claude, ChatGPT and Gemini. Only React required.</p>
-      <a href="/artifacts">Set up a chat assistant →</a>
+      <a href={withBase('/artifacts')}>Set up a chat assistant →</a>
     </section>
   </div>
 

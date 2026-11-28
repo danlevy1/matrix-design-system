@@ -43,7 +43,11 @@ pnpm test
 pnpm dev
 ```
 
-`pnpm dev` starts the docs site at http://localhost:4321. `pnpm typecheck` checks types in every package.
+`pnpm dev` starts the docs site at http://localhost:4321/matrix-design-system/. `pnpm typecheck` checks types in every package.
+
+## Docs deployment
+
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) builds, tests and typechecks every pull request. On pushes to `main` it also deploys `apps/docs/dist` to GitHub Pages at https://danlevy1.github.io/matrix-design-system/. The site is served from a subpath, so build internal links with `withBase()` from `apps/docs/src/lib/url.ts`.
 
 ## Adding a component
 

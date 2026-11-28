@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import manifest from '@matrix/artifacts/manifest.json'
+import { withBase } from '../lib/url'
 ---
 
 <Layout title="Artifacts">
@@ -13,12 +14,12 @@ import manifest from '@matrix/artifacts/manifest.json'
 
   <h2>Downloads</h2>
   <ul>
-    <li><a href="/kit/matrix-kit.md">matrix-kit.md</a>: usage rules and every component in one file</li>
-    <li><a href="/llms.txt">llms.txt</a>: index for LLM tools</li>
-    <li><a href="/kit/SKILL.md">SKILL.md</a>: Claude Skill (place in <code>matrix-design-system/</code> with the component files)</li>
+    <li><a href={withBase('/kit/matrix-kit.md')}>matrix-kit.md</a>: usage rules and every component in one file</li>
+    <li><a href={withBase('/llms.txt')}>llms.txt</a>: index for LLM tools</li>
+    <li><a href={withBase('/kit/SKILL.md')}>SKILL.md</a>: Claude Skill (place in <code>matrix-design-system/</code> with the component files)</li>
     {manifest.components.map((c) => (
       <li>
-        <a href={`/kit/components/${c.name}.jsx`}>{c.name}.jsx</a>: {c.description}
+        <a href={withBase(`/kit/components/${c.name}.jsx`)}>{c.name}.jsx</a>: {c.description}
       </li>
     ))}
   </ul>
