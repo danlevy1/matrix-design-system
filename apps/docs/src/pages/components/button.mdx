@@ -5,6 +5,7 @@ title: Button
 import { Playground, VariantGrid } from '../../components/Playground'
 import { ArtifactPreview } from '../../components/ArtifactPreview'
 import buttonSource from '@matrix/artifacts/components/Button.jsx?raw'
+import { withBase } from '../../lib/url'
 
 # Button
 
@@ -38,6 +39,6 @@ import '@matrix/react/styles.css'
 
 The same button as a single `.jsx` file that imports only `react`, with its CSS inlined. Rendered below in an isolated frame, just like a chat artifact.
 
-<ArtifactPreview client:visible src="/preview/button" source={buttonSource} fileName="Button.jsx" height={230} />
+<ArtifactPreview client:visible src={withBase('/preview/button')} source={buttonSource} fileName="Button.jsx" height={230} />
 
-See [Artifacts](/artifacts) for how to give these components to Claude, ChatGPT or Gemini.
+See <a href={withBase('/artifacts')}>Artifacts</a> for how to give these components to Claude, ChatGPT or Gemini.

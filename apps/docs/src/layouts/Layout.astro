@@ -2,6 +2,7 @@
 import '@matrix/react/styles.css'
 import '../styles/global.css'
 import { css } from '../../styled-system/css'
+import { withBase } from '../lib/url'
 
 interface Props {
   title: string
@@ -9,11 +10,12 @@ interface Props {
 }
 const title = Astro.props.frontmatter?.title ?? Astro.props.title
 const nav = [
-  { href: '/', label: 'Overview' },
-  { href: '/components/button', label: 'Button' },
-  { href: '/artifacts', label: 'Artifacts' },
+  { href: withBase('/'), label: 'Overview' },
+  { href: withBase('/components/button'), label: 'Button' },
+  { href: withBase('/artifacts'), label: 'Artifacts' },
 ]
-const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const normalize = (p: string) => p.replace(/\/$/, '')
+const path = normalize(Astro.url.pathname)
 ---
 
 <!doctype html>
@@ -36,7 +38,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/'
         flexWrap: 'wrap',
       })}
     >
-      <a href="/" class={css({ fontWeight: 'semibold', color: 'fg.default', textDecoration: 'none' })}>
+      <a href={withBase('/')} class={css({ fontWeight: 'semibold', color: 'fg.default', textDecoration: 'none' })}>
         <span class={css({ color: 'accent.default' })}>■</span> Matrix
       </a>
       <nav class={css({ display: 'flex', gap: '4' })}>
@@ -44,7 +46,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/'
           nav.map((item) => (
             <a
               href={item.href}
-              aria-current={path === item.href ? 'page' : undefined}
+              aria-current={path === normalize(item.href) ? 'page' : undefined}
               class={css({
                 color: 'fg.muted',
                 textDecoration: 'none',
