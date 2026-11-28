@@ -1,0 +1,37 @@
+{
+  "name": "@matrix/artifacts",
+  "version": "0.1.0",
+  "description": "Matrix components as self-contained, single-file React artifacts for Claude, ChatGPT and Gemini.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./components/*": "./dist/components/*",
+    "./matrix-kit.md": "./dist/matrix-kit.md",
+    "./llms.txt": "./dist/llms.txt",
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "panda cssgen --outfile .generated/matrix.css && tsx scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist .generated .turbo"
+  },
+  "devDependencies": {
+    "@matrix/preset": "workspace:*",
+    "@pandacss/dev": "^2.6.0",
+    "@pandacss/preset-base": "^2.6.0",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "jsdom": "^31.0.1",
+    "postcss": "^8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

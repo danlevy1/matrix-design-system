@@ -1,0 +1,31 @@
+{
+  "name": "@matrix/preset",
+  "version": "0.1.0",
+  "description": "Matrix design tokens and recipes as a PandaCSS preset — the single source of truth for every Matrix library.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist .turbo"
+  },
+  "peerDependencies": {
+    "@pandacss/dev": "^2.6.0"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "^2.6.0",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3"
+  }
+}

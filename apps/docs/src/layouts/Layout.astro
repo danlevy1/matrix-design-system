@@ -1,0 +1,81 @@
+---
+import '@matrix/react/styles.css'
+import '../styles/global.css'
+import { css } from '../../styled-system/css'
+
+interface Props {
+  title: string
+  frontmatter?: { title: string }
+}
+const title = Astro.props.frontmatter?.title ?? Astro.props.title
+const nav = [
+  { href: '/', label: 'Overview' },
+  { href: '/components/button', label: 'Button' },
+  { href: '/artifacts', label: 'Artifacts' },
+]
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Matrix Design System</title>
+  </head>
+  <body>
+    <header
+      class={css({
+        borderBottomWidth: '1px',
+        borderColor: 'border.default',
+        px: { base: '4', md: '6' },
+        py: '3',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6',
+        flexWrap: 'wrap',
+      })}
+    >
+      <a href="/" class={css({ fontWeight: 'semibold', color: 'fg.default', textDecoration: 'none' })}>
+        <span class={css({ color: 'accent.default' })}>■</span> Matrix
+      </a>
+      <nav class={css({ display: 'flex', gap: '4' })}>
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={path === item.href ? 'page' : undefined}
+              class={css({
+                color: 'fg.muted',
+                textDecoration: 'none',
+                fontSize: 'sm',
+                '&[aria-current=page]': { color: 'accent.text', fontWeight: 'semibold' },
+              })}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main
+      class={css({
+        maxW: '48rem',
+        mx: 'auto',
+        px: { base: '4', md: '6' },
+        py: '10',
+        '& h1': { fontSize: '2.25rem', fontWeight: 'semibold', lineHeight: '1.2', mb: '4' },
+        '& h2': { fontSize: '1.5rem', fontWeight: 'semibold', mt: '10', mb: '3' },
+        '& h3': { fontSize: 'lg', fontWeight: 'semibold', mt: '6', mb: '2' },
+        '& p, & ul, & ol, & table': { mb: '4' },
+        '& ul, & ol': { pl: '6', listStyle: 'revert' },
+        '& table': { width: '100%', borderCollapse: 'collapse', fontSize: 'sm' },
+        '& th, & td': { textAlign: 'left', p: '2', borderBottomWidth: '1px', borderColor: 'border.default' },
+        '& :not(pre) > code': { bg: 'surface.active', px: '1', borderRadius: 'sm' },
+        '& pre': { bg: 'gray.900', color: 'gray.50', p: '4', borderRadius: 'md', overflowX: 'auto', mb: '4' },
+      })}
+    >
+      <slot />
+    </main>
+  </body>
+</html>

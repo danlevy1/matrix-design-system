@@ -1,0 +1,153 @@
+@layer reset, base, tokens, recipes, utilities;
+@layer recipes { @layer base, slots, variants, compound_variants; }
+@layer recipes.slots { @layer base, variants, compound_variants; }
+@layer base {
+  :root {
+    --made-with-panda: '🐼';
+  }
+}
+@layer tokens {
+  :where(:root, :host) {
+    --mx-colors-white: #ffffff;
+    --mx-colors-transparent: transparent;
+    --mx-colors-gray-50: #f7f8f8;
+    --mx-colors-gray-100: #eef0f0;
+    --mx-colors-gray-200: #dde1e1;
+    --mx-colors-gray-300: #c3c9c9;
+    --mx-colors-gray-500: #6b7575;
+    --mx-colors-gray-700: #3a4242;
+    --mx-colors-gray-900: #151a1a;
+    --mx-colors-green-50: #ebfbf1;
+    --mx-colors-green-100: #d0f5df;
+    --mx-colors-green-400: #3ccf7d;
+    --mx-colors-green-500: #16b364;
+    --mx-colors-green-600: #0e9150;
+    --mx-colors-green-700: #0c7242;
+    --mx-fonts-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mx-fonts-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --mx-font-sizes-sm: 0.875rem;
+    --mx-font-sizes-md: 1rem;
+    --mx-font-sizes-lg: 1.125rem;
+    --mx-font-weights-medium: 500;
+    --mx-font-weights-semibold: 600;
+    --mx-line-heights-none: 1;
+    --mx-sizes-8: 2rem;
+    --mx-sizes-10: 2.5rem;
+    --mx-sizes-12: 3rem;
+    --mx-spacing-1: 0.25rem;
+    --mx-spacing-2: 0.5rem;
+    --mx-spacing-3: 0.75rem;
+    --mx-spacing-4: 1rem;
+    --mx-spacing-5: 1.25rem;
+    --mx-spacing-6: 1.5rem;
+    --mx-spacing-8: 2rem;
+    --mx-spacing-10: 2.5rem;
+    --mx-spacing-1\.5: 0.375rem;
+    --mx-radii-sm: 0.25rem;
+    --mx-radii-md: 0.5rem;
+    --mx-radii-lg: 0.75rem;
+    --mx-durations-fast: 120ms;
+    --mx-breakpoints-sm: 640px;
+    --mx-sizes-breakpoint-sm: 640px;
+    --mx-breakpoints-md: 768px;
+    --mx-sizes-breakpoint-md: 768px;
+    --mx-breakpoints-lg: 1024px;
+    --mx-sizes-breakpoint-lg: 1024px;
+    --mx-breakpoints-xl: 1280px;
+    --mx-sizes-breakpoint-xl: 1280px;
+    --mx-colors-fg-default: var(--mx-colors-gray-900);
+    --mx-colors-fg-muted: var(--mx-colors-gray-500);
+    --mx-colors-surface-default: var(--mx-colors-white);
+    --mx-colors-surface-hover: var(--mx-colors-gray-50);
+    --mx-colors-surface-active: var(--mx-colors-gray-100);
+    --mx-colors-border-default: var(--mx-colors-gray-300);
+    --mx-colors-accent-default: var(--mx-colors-green-600);
+    --mx-colors-accent-hover: var(--mx-colors-green-700);
+    --mx-colors-accent-fg: var(--mx-colors-white);
+    --mx-colors-accent-text: var(--mx-colors-green-700);
+    --mx-colors-accent-subtle: var(--mx-colors-green-50);
+    --mx-colors-accent-subtle-hover: var(--mx-colors-green-100);
+    --mx-colors-accent-ring: var(--mx-colors-green-400);
+  }
+}
+@layer recipes {
+  @layer base {
+    .mx-button {
+      --transition-prop: background-color, border-color, color;
+      --transition-duration: var(--mx-durations-fast);
+      gap: var(--mx-spacing-2);
+      border-radius: var(--mx-radii-md);
+      border-width: 1px;
+      border-style: solid;
+      border-color: var(--mx-colors-transparent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mx-fonts-body);
+      font-weight: var(--mx-font-weights-semibold);
+      line-height: var(--mx-line-heights-none);
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      white-space: nowrap;
+      transition-property: background-color, border-color, color;
+      transition-duration: var(--mx-durations-fast);
+    }
+    .mx-button:focus-visible {
+      outline-width: 2px;
+      outline-style: solid;
+      outline-color: var(--mx-colors-accent-ring);
+      outline-offset: 2px;
+    }
+    .mx-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+  @layer variants {
+    .mx-button--variant_primary {
+      background: var(--mx-colors-accent-default);
+      color: var(--mx-colors-accent-fg);
+    }
+    .mx-button--variant_primary:hover:not(:disabled) {
+      background: var(--mx-colors-accent-hover);
+    }
+    .mx-button--variant_secondary {
+      background: var(--mx-colors-surface-default);
+      border-color: var(--mx-colors-border-default);
+      color: var(--mx-colors-fg-default);
+    }
+    .mx-button--variant_secondary:hover:not(:disabled) {
+      background: var(--mx-colors-surface-hover);
+    }
+    .mx-button--variant_secondary:active:not(:disabled) {
+      background: var(--mx-colors-surface-active);
+    }
+    .mx-button--variant_ghost {
+      background: var(--mx-colors-transparent);
+      color: var(--mx-colors-accent-text);
+    }
+    .mx-button--variant_ghost:hover:not(:disabled) {
+      background: var(--mx-colors-accent-subtle);
+    }
+    .mx-button--variant_ghost:active:not(:disabled) {
+      background: var(--mx-colors-accent-subtle-hover);
+    }
+    .mx-button--size_sm {
+      padding-inline: var(--mx-spacing-3);
+      font-size: var(--mx-font-sizes-sm);
+      height: var(--mx-sizes-8);
+    }
+    .mx-button--size_md {
+      padding-inline: var(--mx-spacing-4);
+      font-size: var(--mx-font-sizes-md);
+      height: var(--mx-sizes-10);
+    }
+    .mx-button--size_lg {
+      padding-inline: var(--mx-spacing-6);
+      font-size: var(--mx-font-sizes-lg);
+      height: var(--mx-sizes-12);
+    }
+  }
+}

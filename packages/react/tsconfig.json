@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vitest/globals"]
+  },
+  "include": ["vitest.setup.ts", "src", "styled-system", "panda.config.ts", "tsdown.config.ts", "vitest.config.ts"]
+}

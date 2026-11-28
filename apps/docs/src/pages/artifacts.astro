@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro'
+import manifest from '@matrix/artifacts/manifest.json'
+---
+
+<Layout title="Artifacts">
+  <h1>Artifacts</h1>
+  <p>
+    Chat artifact sandboxes can't install npm packages, so <code>@matrix/artifacts</code> ships each component as one
+    self-contained <code>.jsx</code> file that imports only <code>react</code>. The CSS is inlined without cascade layers,
+    so the host's own reset can't override it. The <code>mx-</code> prefix keeps it from clashing with the host's styles.
+  </p>
+
+  <h2>Downloads</h2>
+  <ul>
+    <li><a href="/kit/matrix-kit.md">matrix-kit.md</a>: usage rules and every component in one file</li>
+    <li><a href="/llms.txt">llms.txt</a>: index for LLM tools</li>
+    <li><a href="/kit/SKILL.md">SKILL.md</a>: Claude Skill (place in <code>matrix-design-system/</code> with the component files)</li>
+    {manifest.components.map((c) => (
+      <li>
+        <a href={`/kit/components/${c.name}.jsx`}>{c.name}.jsx</a>: {c.description}
+      </li>
+    ))}
+  </ul>
+
+  <h2>Claude</h2>
+  <ol>
+    <li><strong>Skill (recommended):</strong> zip <code>packages/artifacts/dist/skill/matrix-design-system</code> and upload it under Settings → Capabilities → Skills. Claude loads it when an artifact needs Matrix UI.</li>
+    <li><strong>Project:</strong> add <code>matrix-kit.md</code> to a Project's knowledge, then ask for artifacts in that Project.</li>
+  </ol>
+
+  <h2>ChatGPT</h2>
+  <ol>
+    <li>Create a Custom GPT (or a Project) and upload <code>matrix-kit.md</code> as knowledge.</li>
+    <li>In its instructions, add: “When building canvas UI, use the Matrix components from matrix-kit.md verbatim.”</li>
+  </ol>
+
+  <h2>Gemini</h2>
+  <ol>
+    <li>Create a Gem and attach <code>matrix-kit.md</code> as a knowledge file.</li>
+    <li>Ask the Gem to build in Canvas using the Matrix components.</li>
+  </ol>
+
+  <h2>One-off use</h2>
+  <p>Paste the contents of <code>matrix-kit.md</code> (or a single component file) into the chat and ask for an artifact that uses it.</p>
+</Layout>
