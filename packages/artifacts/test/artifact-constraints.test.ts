@@ -38,7 +38,16 @@ describe('generated artifact components', () => {
   it('Button CSS covers every variant and size in the preset', () => {
     const source = readFileSync(join(dist, 'components', 'Button.jsx'), 'utf8')
     for (const v of buttonVariants.variant) expect(source).toContain(`.mx-button--variant_${v}`)
+    for (const t of buttonVariants.tone) expect(source).toContain(`.mx-button--tone_${t}`)
     for (const s of buttonVariants.size) expect(source).toContain(`.mx-button--size_${s}`)
+    expect(source).toContain('.mx-button--iconOnly_true')
+    expect(source).toContain('.mx-button--compound__variant_link')
+  })
+
+  it('Button CSS keeps the spinner keyframes and hover media query', () => {
+    const source = readFileSync(join(dist, 'components', 'Button.jsx'), 'utf8')
+    expect(source).toMatch(/@keyframes mx-spin\s*{\s*to\s*{\s*transform: rotate\(360deg\)/)
+    expect(source).toContain('@media (hover: hover)')
   })
 
   it('emits the kit, llms.txt and skill', () => {

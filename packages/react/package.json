@@ -32,7 +32,8 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@matrix/preset": "workspace:*"
+    "@matrix/preset": "workspace:*",
+    "lucide-react": "^1.81.0"
   },
   "devDependencies": {
     "@pandacss/dev": "^2.6.0",
