@@ -29,6 +29,14 @@ describe('generated artifact components', () => {
       expect(source).toContain('--mx-colors-accent-default')
     })
 
+    it('keeps the light and dark color schemes', () => {
+      expect(source).toMatch(/\[data-theme=light\]\s*{[^}]*--mx-colors-surface-default/)
+      expect(source).toMatch(/\[data-theme=dark\]\s*{[^}]*--mx-colors-surface-default/)
+      expect(source).toMatch(
+        /@media \(prefers-color-scheme: dark\)\s*{\s*:root:not\(\[data-theme=light\]\)\s*{[^}]*--mx-colors-surface-default/,
+      )
+    })
+
     it('uses no browser storage or external URLs', () => {
       expect(source).not.toMatch(/localStorage|sessionStorage/)
       expect(source).not.toMatch(/https?:\/\//)

@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { css } from '../../styled-system/css'
+import { syncThemeTo } from '../lib/theme'
 
 interface Props {
   /** Bare page that renders only the artifact file (no docs or @matrix/react CSS). */
@@ -17,6 +18,24 @@ interface Props {
 export function ArtifactPreview({ src, source, fileName, height = 220 }: Props) {
   const [copied, setCopied] = useState(false)
   const [showSource, setShowSource] = useState(false)
+  const frameRef = useRef<HTMLIFrameElement>(null)
+
+  // The frame is its own document, so mirror the docs theme into it, live.
+  useEffect(() => {
+    const sync = () => {
+      const doc = frameRef.current?.contentDocument
+      if (doc) syncThemeTo(doc)
+    }
+    const observer = new MutationObserver(sync)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    const frame = frameRef.current
+    frame?.addEventListener('load', sync)
+    sync()
+    return () => {
+      observer.disconnect()
+      frame?.removeEventListener('load', sync)
+    }
+  }, [])
 
   async function copy() {
     await navigator.clipboard.writeText(source)
@@ -39,9 +58,10 @@ export function ArtifactPreview({ src, source, fileName, height = 220 }: Props) 
   return (
     <div className={css({ borderWidth: '1px', borderColor: 'border.default', borderRadius: 'lg', overflow: 'hidden', mb: '4' })}>
       <iframe
+        ref={frameRef}
         src={src}
         title={`${fileName} artifact preview`}
-        className={css({ display: 'block', width: '100%', border: 0, bg: 'white' })}
+        className={css({ display: 'block', width: '100%', border: 0 })}
         style={{ height }}
       />
       <div

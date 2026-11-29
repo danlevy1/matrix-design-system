@@ -26,14 +26,18 @@ export function flattenLayers(css: string): Root {
   return root
 }
 
-/** Keep token custom properties plus only the rules for one recipe. */
+/**
+ * Keep token custom properties plus only the rules for one recipe. Token rules
+ * are the `:root` rules and their `[data-theme=…]` color-scheme overrides
+ * (including the `prefers-color-scheme` media query).
+ */
 export function cssForRecipe(root: Root, prefix: string, recipe: string): string {
   const out = root.clone()
   const recipeClass = new RegExp(`\\.${prefix}-${recipe}(?![\\w-])|\\.${prefix}-${recipe}--`)
   out.walkRules((rule) => {
     // Keyframe steps (`from`, `to`, `50%`) belong to their @keyframes, kept below.
     if (rule.parent?.type === 'atrule' && /keyframes$/.test((rule.parent as { name: string }).name)) return
-    const isTokens = rule.selector.includes(':root')
+    const isTokens = rule.selector.includes(':root') || /^\[data-theme=\w+\]$/.test(rule.selector)
     if (!isTokens && !recipeClass.test(rule.selector)) rule.remove()
   })
   // Drop @keyframes no kept rule animates, then at-rules (e.g. @media) left empty.

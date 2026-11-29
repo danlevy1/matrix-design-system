@@ -15,6 +15,15 @@ Chat artifact sandboxes can't `npm install` your package. Claude allows a fixed 
 
 The model must know the components exist before it can use them, so the artifacts package's real output is text for the model's context: per-component files, a single `matrix-kit.md` (Project knowledge, Custom GPT or Gem instructions), and a Claude Skill folder.
 
+## Dark mode
+
+Every semantic color token in `@matrix/preset` has a light and a dark value. Both libraries emit them from the same preset:
+
+- No `data-theme` anywhere: follows the OS (`prefers-color-scheme`).
+- `data-theme="light"` or `"dark"` on `<html>`: forces the page. On any other element: forces that subtree (themes nest).
+
+Apps without dark styles of their own should set `data-theme="light"` on `<html>`. The docs site has a System / Light / Dark switcher in its header.
+
 ## Tooling
 
 - **pnpm workspaces + Turborepo**: monorepo and task pipeline (`preset` → `react`, `artifacts` → `docs`)
