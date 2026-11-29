@@ -68,10 +68,10 @@ pnpm --filter mcp-server dev:widgets
 ```
 
 ```bash
-pnpm --filter mcp-server deploy
+pnpm deploy:mcp
 ```
 
-`dev` runs the Worker at http://localhost:8787/mcp. `dev:widgets` previews the widgets with sample data at http://localhost:5180/invoices/. `deploy` publishes to Cloudflare and needs `wrangler login` first. See the docs site's **MCP server** page for the tool list and how to connect each client.
+`dev` runs the Worker at http://localhost:8787/mcp. `dev:widgets` previews the widgets with sample data at http://localhost:5180/invoices/. `pnpm deploy:mcp` builds the Matrix packages and the server, then publishes to Cloudflare. Run `pnpm --filter mcp-server exec wrangler login` once before your first deploy. Your Cloudflare account also needs a `workers.dev` subdomain. Wrangler asks for one interactively, but that prompt can't be answered through Turbo. On a new account, either register the subdomain in the Cloudflare dashboard (Workers & Pages), or run `pnpm --filter mcp-server run deploy` once after a build and answer the prompt. Don't run `pnpm --filter mcp-server deploy` without `run`: that calls pnpm's own built-in `deploy` command, not this script. See the docs site's **MCP server** page for the tool list and how to connect each client.
 
 ## Docs deployment
 

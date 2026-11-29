@@ -49,7 +49,9 @@ Widgets use `@matrix/react` for controls (`Button`) and Panda CSS on Matrix toke
 ```bash
 pnpm --filter mcp-server dev          # Worker on http://localhost:8787/mcp
 pnpm --filter mcp-server dev:widgets  # widgets with sample data at http://localhost:5180/<name>/
-pnpm --filter mcp-server deploy       # wrangler deploy (needs a Cloudflare login)
+pnpm deploy:mcp                       # build everything, then wrangler deploy
 ```
+
+Before your first deploy, run `pnpm --filter mcp-server exec wrangler login`. A new Cloudflare account also needs a `workers.dev` subdomain. Wrangler asks for one, but it can't take your answer when it runs under Turbo. Register the subdomain in the dashboard (Workers & Pages), or run `pnpm --filter mcp-server run deploy` once after a build and answer the prompt. Keep the `run`: without it, `pnpm deploy` is pnpm's own built-in command.
 
 Add `?theme=light` or `?theme=dark` to a widget dev URL to force a theme. With both dev servers running, http://localhost:5180/host/ is a minimal MCP Apps host. It connects to the local Worker over real MCP and renders each widget the way Claude or ChatGPT would, including calls from the widget back to the server and chat messages. The fixtures come from `scripts/generate-fixtures.ts` (seeded). Run `pnpm --filter mcp-server fixtures` after changing it.
