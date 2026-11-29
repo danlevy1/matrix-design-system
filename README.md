@@ -8,6 +8,7 @@ One set of design tokens and recipes, shipped two ways:
 | [`@matrix/react`](packages/react) | React apps | Typed components + `styles.css`, installed from npm. |
 | [`@matrix/artifacts`](packages/artifacts) | Chat UIs (Claude, ChatGPT, Gemini) | Self-contained `.jsx` files (import only `react`, CSS inlined), `matrix-kit.md`, `llms.txt` and a Claude Skill. |
 | [`docs`](apps/docs) | Everyone | Astro documentation site with live demos of both libraries. |
+| [`mcp-server`](apps/mcp-server) | MCP clients (Claude, ChatGPT) | Remote MCP server on Cloudflare Workers. Serves demo SaaS data as MCP Apps widgets built with `@matrix/react`, and serves the artifact kit as resources. |
 
 ## Why two libraries?
 
@@ -26,7 +27,7 @@ Apps without dark styles of their own should set `data-theme="light"` on `<html>
 
 ## Tooling
 
-- **pnpm workspaces + Turborepo**: monorepo and task pipeline (`preset` → `react`, `artifacts` → `docs`)
+- **pnpm workspaces + Turborepo**: monorepo and task pipeline (`preset` → `react`, `artifacts` → `docs`, `mcp-server`)
 - **PandaCSS**: tokens and recipes defined once in the preset, then compiled to static CSS
 - **tsdown**: library bundling (ESM + `.d.ts`)
 - **Vitest + Testing Library**: component tests, plus constraint tests on the generated artifacts
@@ -53,6 +54,24 @@ pnpm dev
 ```
 
 `pnpm dev` starts the docs site at http://localhost:4321/matrix-design-system/. `pnpm typecheck` checks types in every package.
+
+## MCP server
+
+`apps/mcp-server` serves fixed demo data (users, invoices, projects, metrics) over MCP. `list_invoices`, `get_metrics_dashboard` and `get_project` render Matrix widgets inline in hosts that support MCP Apps. Every tool also returns typed `structuredContent`, and `matrix://kit/matrix-kit.md` lets a model build its own Matrix artifact.
+
+```bash
+pnpm --filter mcp-server dev
+```
+
+```bash
+pnpm --filter mcp-server dev:widgets
+```
+
+```bash
+pnpm --filter mcp-server deploy
+```
+
+`dev` runs the Worker at http://localhost:8787/mcp. `dev:widgets` previews the widgets with sample data at http://localhost:5180/invoices/. `deploy` publishes to Cloudflare and needs `wrangler login` first. See the docs site's **MCP server** page for the tool list and how to connect each client.
 
 ## Docs deployment
 

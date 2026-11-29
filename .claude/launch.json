@@ -6,6 +6,18 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "docs", "dev"],
       "port": 4321
+    },
+    {
+      "name": "mcp",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "mcp-server", "exec", "wrangler", "dev", "--port", "8787"],
+      "port": 8787
+    },
+    {
+      "name": "widgets",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "mcp-server", "dev:widgets"],
+      "port": 5180
     }
   ]
 }

@@ -1,0 +1,55 @@
+---
+layout: ../layouts/Layout.astro
+title: MCP server
+---
+import { withBase } from '../lib/url'
+
+# MCP server
+
+`apps/mcp-server` is a remote [MCP](https://modelcontextprotocol.io) server on Cloudflare Workers. It serves a fixed demo SaaS dataset two ways:
+
+- **As Matrix widgets.** Three tools link to [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) views built with `@matrix/react`. Hosts that support MCP Apps (Claude, ChatGPT) render them inline in the chat.
+- **As data plus the kit.** Every tool also returns typed `structuredContent`. The server exposes `matrix-kit.md` and each component's `.jsx` as resources, so a model can build its own Matrix artifact from the data.
+
+The data covers 50 users, 20 customers, 200 invoices, 12 projects and 90 days of metrics. It is fake and fixed: "today" is always 2026-11-27. There is no auth.
+
+## Connect
+
+The endpoint is `https://matrix-mcp.<your-subdomain>.workers.dev/mcp` (Streamable HTTP) once deployed, or `http://localhost:8787/mcp` locally.
+
+- **Claude (claude.ai or Desktop):** Settings → Connectors → Add custom connector, then paste the endpoint URL.
+- **Claude Code:** `claude mcp add --transport http matrix <endpoint URL>`
+- **ChatGPT:** turn on developer mode, then add the URL as a connector under Settings → Apps.
+- **MCP Inspector:** `npx @modelcontextprotocol/inspector`, then choose Streamable HTTP and enter the URL.
+
+## Tools
+
+| Tool | What it returns | Widget |
+| --- | --- | --- |
+| `list_invoices` | Invoices (filter by `status` or `customer`, paginate by `cursor`), per-status counts, outstanding total | Invoice table: status filters, paging, **Mark paid** |
+| `get_metrics_dashboard` | MRR, active users, signups and churn for `7d`, `30d` or `90d`, compared with the previous period, plus the daily series | KPI tiles, MRR and signup charts, range switcher |
+| `get_project` | One project with owner, members, progress and budget | Project card. **Draft status update** posts a message to the chat |
+| `list_users` | Users, filtered by role, status, team or a search query | none |
+| `list_projects` | Projects, filtered by status | none |
+| `update_invoice_status` | The invoice marked `paid` or `void`. Demo only: nothing is saved | none |
+
+## Resources and prompt
+
+- `ui://matrix/{invoices,dashboard,project}.html`: the widgets. Each is one self-contained HTML file.
+- `matrix://kit/matrix-kit.md`: the full artifact kit, the same file as on the <a href={withBase('/artifacts')}>Artifacts</a> page.
+- `matrix://kit/manifest.json` and `matrix://components/{name}`: the component list and each component's source.
+- Prompt `build_matrix_artifact(dataset, goal?)`: fetch a dataset, read the kit, and build a single-file artifact.
+
+## Widgets and the design system
+
+Widgets use `@matrix/react` for controls (`Button`) and Panda CSS on Matrix tokens for layout. Each widget follows the host's light or dark theme through `data-theme`. Matrix has no Card, Badge or Table components yet, so the widgets build those from tokens in `widgets/shared/ui.tsx`. Swap them out once the components exist.
+
+## Develop
+
+```bash
+pnpm --filter mcp-server dev          # Worker on http://localhost:8787/mcp
+pnpm --filter mcp-server dev:widgets  # widgets with sample data at http://localhost:5180/<name>/
+pnpm --filter mcp-server deploy       # wrangler deploy (needs a Cloudflare login)
+```
+
+Add `?theme=light` or `?theme=dark` to a widget dev URL to force a theme. With both dev servers running, http://localhost:5180/host/ is a minimal MCP Apps host. It connects to the local Worker over real MCP and renders each widget the way Claude or ChatGPT would, including calls from the widget back to the server and chat messages. The fixtures come from `scripts/generate-fixtures.ts` (seeded). Run `pnpm --filter mcp-server fixtures` after changing it.
