@@ -194,7 +194,18 @@ export default function ButtonPreview() {
   const tones = ['accent', 'neutral', 'danger']
   const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }
   return (
-    <div style={{ display: 'grid', gap: 16, padding: 24, fontFamily: 'system-ui, sans-serif' }}>
+    <div
+      style={{
+        display: 'grid',
+        gap: 16,
+        padding: 24,
+        minHeight: '100vh',
+        boxSizing: 'border-box',
+        fontFamily: 'system-ui, sans-serif',
+        background: 'var(--mx-colors-surface-default)',
+        color: 'var(--mx-colors-fg-default)',
+      }}
+    >
       {tones.map((tone) => (
         <div key={tone} style={row}>
           {variants.map((variant) => (

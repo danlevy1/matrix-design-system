@@ -1,6 +1,18 @@
 import { defineSemanticTokens } from '@pandacss/dev'
 
 /**
+ * One value per color scheme. Emits the light value on `:root` and
+ * `[data-theme=light]`, and the dark value on `[data-theme=dark]` and, when the
+ * OS prefers dark, on a `:root` that isn't forced light. See `conditions` in
+ * `index.ts`.
+ */
+function scheme(light: string, dark: string) {
+  const l = `{colors.${light}}`
+  const d = `{colors.${dark}}`
+  return { value: { base: l, _light: l, _dark: d, _systemDark: d } }
+}
+
+/**
  * Purpose-named tokens. Components only reference these.
  *
  * `accent`, `neutral` and `danger` are *tones*: each defines the same set of
@@ -8,63 +20,66 @@ import { defineSemanticTokens } from '@pandacss/dev'
  *   solid / solidHover / solidActive / solidFg — filled surfaces
  *   subtle — faint wash (outline hover)
  *   soft / softHover — tinted surfaces (soft variant, ghost hover)
- *   text — readable foreground on light surfaces
+ *   text — readable foreground on the page surface
  *   border — outline border
  *   ring — focus ring
+ *
+ * Every color has a light and a dark value. In dark mode, solid accent fills are
+ * brighter and take dark text, which keeps contrast high on both.
  */
 export const semanticTokens = defineSemanticTokens({
   colors: {
     fg: {
-      default: { value: '{colors.gray.900}' },
-      muted: { value: '{colors.gray.500}' },
+      default: scheme('gray.900', 'gray.50'),
+      muted: scheme('gray.500', 'gray.400'),
     },
     surface: {
-      default: { value: '{colors.white}' },
-      hover: { value: '{colors.gray.50}' },
-      active: { value: '{colors.gray.100}' },
+      default: scheme('white', 'gray.950'),
+      hover: scheme('gray.50', 'gray.900'),
+      active: scheme('gray.100', 'gray.800'),
     },
     border: {
-      default: { value: '{colors.gray.300}' },
+      default: scheme('gray.300', 'gray.700'),
     },
     accent: {
-      default: { value: '{colors.green.600}' },
-      hover: { value: '{colors.green.700}' },
-      fg: { value: '{colors.white}' },
-      text: { value: '{colors.green.700}' },
-      subtle: { value: '{colors.green.50}' },
-      subtleHover: { value: '{colors.green.100}' },
-      ring: { value: '{colors.green.400}' },
-      solid: { value: '{colors.green.600}' },
-      solidHover: { value: '{colors.green.700}' },
-      solidActive: { value: '{colors.green.800}' },
-      solidFg: { value: '{colors.white}' },
-      soft: { value: '{colors.green.100}' },
-      softHover: { value: '{colors.green.200}' },
-      border: { value: '{colors.green.300}' },
+      default: scheme('green.600', 'green.500'),
+      hover: scheme('green.700', 'green.400'),
+      fg: scheme('white', 'gray.950'),
+      text: scheme('green.700', 'green.400'),
+      subtle: scheme('green.50', 'green.950'),
+      subtleHover: scheme('green.100', 'green.900'),
+      ring: scheme('green.400', 'green.500'),
+      solid: scheme('green.600', 'green.500'),
+      solidHover: scheme('green.700', 'green.400'),
+      solidActive: scheme('green.800', 'green.300'),
+      solidFg: scheme('white', 'gray.950'),
+      soft: scheme('green.100', 'green.900'),
+      softHover: scheme('green.200', 'green.800'),
+      border: scheme('green.300', 'green.700'),
     },
     neutral: {
-      solid: { value: '{colors.gray.900}' },
-      solidHover: { value: '{colors.gray.800}' },
-      solidActive: { value: '{colors.gray.700}' },
-      solidFg: { value: '{colors.white}' },
-      subtle: { value: '{colors.gray.50}' },
-      soft: { value: '{colors.gray.100}' },
-      softHover: { value: '{colors.gray.200}' },
-      text: { value: '{colors.gray.900}' },
-      border: { value: '{colors.gray.300}' },
-      ring: { value: '{colors.gray.500}' },
+      solid: scheme('gray.900', 'gray.50'),
+      solidHover: scheme('gray.800', 'gray.200'),
+      solidActive: scheme('gray.700', 'gray.300'),
+      solidFg: scheme('white', 'gray.950'),
+      subtle: scheme('gray.50', 'gray.900'),
+      soft: scheme('gray.100', 'gray.800'),
+      softHover: scheme('gray.200', 'gray.700'),
+      text: scheme('gray.900', 'gray.50'),
+      border: scheme('gray.300', 'gray.700'),
+      ring: scheme('gray.500', 'gray.400'),
     },
     danger: {
-      solid: { value: '{colors.red.600}' },
-      solidHover: { value: '{colors.red.700}' },
-      solidActive: { value: '{colors.red.800}' },
-      solidFg: { value: '{colors.white}' },
-      subtle: { value: '{colors.red.50}' },
-      soft: { value: '{colors.red.100}' },
-      softHover: { value: '{colors.red.200}' },
-      text: { value: '{colors.red.700}' },
-      border: { value: '{colors.red.300}' },
-      ring: { value: '{colors.red.400}' },
+      solid: scheme('red.600', 'red.600'),
+      solidHover: scheme('red.700', 'red.500'),
+      solidActive: scheme('red.800', 'red.700'),
+      solidFg: scheme('white', 'white'),
+      subtle: scheme('red.50', 'red.950'),
+      soft: scheme('red.100', 'red.900'),
+      softHover: scheme('red.200', 'red.800'),
+      text: scheme('red.700', 'red.400'),
+      border: scheme('red.300', 'red.700'),
+      ring: scheme('red.400', 'red.400'),
     },
   },
 })

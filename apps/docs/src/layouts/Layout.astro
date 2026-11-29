@@ -3,6 +3,9 @@ import '@matrix/react/styles.css'
 import '../styles/global.css'
 import { css } from '../../styled-system/css'
 import { withBase } from '../lib/url'
+import { Button } from '@matrix/react'
+import { Monitor, Moon, Sun } from 'lucide-react'
+import { THEME_STORAGE_KEY } from '../lib/theme'
 
 interface Props {
   title: string
@@ -16,6 +19,11 @@ const nav = [
 ]
 const normalize = (p: string) => p.replace(/\/$/, '')
 const path = normalize(Astro.url.pathname)
+const themes = [
+  { value: 'system', label: 'System theme', Icon: Monitor },
+  { value: 'light', label: 'Light theme', Icon: Sun },
+  { value: 'dark', label: 'Dark theme', Icon: Moon },
+]
 ---
 
 <!doctype html>
@@ -24,6 +32,13 @@ const path = normalize(Astro.url.pathname)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Matrix Design System</title>
+    <!-- Apply the saved theme before first paint, so there's no flash. -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      try {
+        const t = localStorage.getItem(key)
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+      } catch {}
+    </script>
   </head>
   <body>
     <header
@@ -59,6 +74,38 @@ const path = normalize(Astro.url.pathname)
           ))
         }
       </nav>
+      <div
+        role="group"
+        aria-label="Color theme"
+        class={css({
+          ml: 'auto',
+          display: 'flex',
+          gap: '0.5',
+          p: '0.5',
+          borderWidth: '1px',
+          borderColor: 'border.default',
+          borderRadius: 'md',
+          '& [aria-pressed=true]': { bg: 'surface.active', color: 'fg.default' },
+          '& [aria-pressed=false]': { color: 'fg.muted' },
+        })}
+      >
+        {
+          themes.map(({ value, label, Icon }) => (
+            <Button
+              variant="ghost"
+              tone="neutral"
+              size="xs"
+              iconOnly
+              aria-label={label}
+              title={label}
+              aria-pressed={value === 'system' ? 'true' : 'false'}
+              data-theme-option={value}
+            >
+              <Icon />
+            </Button>
+          ))
+        }
+      </div>
     </header>
     <main
       class={css({
@@ -74,10 +121,14 @@ const path = normalize(Astro.url.pathname)
         '& table': { width: '100%', borderCollapse: 'collapse', fontSize: 'sm' },
         '& th, & td': { textAlign: 'left', p: '2', borderBottomWidth: '1px', borderColor: 'border.default' },
         '& :not(pre) > code': { bg: 'surface.active', px: '1', borderRadius: 'sm' },
-        '& pre': { bg: 'gray.900', color: 'gray.50', p: '4', borderRadius: 'md', overflowX: 'auto', mb: '4' },
+        '& pre': { bg: 'gray.900', color: 'gray.50', borderWidth: '1px', borderColor: 'border.default', p: '4', borderRadius: 'md', overflowX: 'auto', mb: '4' },
       })}
     >
       <slot />
     </main>
+    <script>
+      import { initThemeSwitcher } from '../lib/theme'
+      initThemeSwitcher()
+    </script>
   </body>
 </html>

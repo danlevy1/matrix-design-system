@@ -12,6 +12,12 @@ import { withBase } from '../lib/url'
     so the host's own reset can't override it. The <code>mx-</code> prefix keeps it from clashing with the host's styles.
   </p>
 
+  <p>
+    Artifact components follow the viewer's light or dark setting automatically. Set <code>data-theme="light"</code>
+    or <code>"dark"</code> on a container to force one. Use <code>var(--mx-colors-surface-default)</code> and
+    <code>var(--mx-colors-fg-default)</code> for the artifact's own background and text so it switches with them.
+  </p>
+
   <h2>Downloads</h2>
   <ul>
     <li><a href={withBase('/kit/matrix-kit.md')}>matrix-kit.md</a>: usage rules and every component in one file</li>

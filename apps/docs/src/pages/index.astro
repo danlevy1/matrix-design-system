@@ -36,4 +36,23 @@ const card = css({ borderWidth: '1px', borderColor: 'border.default', borderRadi
   <pre><code>{`import { Button } from '@matrix/react'
 import '@matrix/react/styles.css'`}</code></pre>
   <p>Already using PandaCSS? Add <code>@matrix/preset</code> to your <code>presets</code> to get the same tokens in your own styles.</p>
+
+  <h2 id="dark-mode">Dark mode</h2>
+  <p>
+    Every Matrix color has a light and a dark value. With nothing set, components follow the OS setting
+    (<code>prefers-color-scheme</code>). To choose a scheme yourself, set <code>data-theme</code> on
+    <code>&lt;html&gt;</code>. Set it on any other element to theme just that part of the page. Themes nest.
+  </p>
+  <pre><code>{`<html data-theme="dark">   <!-- whole page dark -->
+<section data-theme="light">  <!-- this section light -->`}</code></pre>
+  <p>
+    Remove the attribute to follow the OS again. Use the switcher at the top of this page to try it. Give your page
+    background and text the Matrix tokens so they switch too: <code>var(--mx-colors-surface-default)</code> and
+    <code>var(--mx-colors-fg-default)</code>. In PandaCSS with the preset, use <code>surface.default</code> and
+    <code>fg.default</code>, and add <code>color-scheme: light dark</code> so native controls match.
+  </p>
+  <p>
+    If your app has no dark styles yet, set <code>data-theme="light"</code> on <code>&lt;html&gt;</code> so Matrix
+    components stay light on dark-mode devices.
+  </p>
 </Layout>

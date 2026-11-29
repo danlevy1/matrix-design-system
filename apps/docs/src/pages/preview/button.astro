@@ -10,7 +10,19 @@ import ButtonPreview from '@matrix/artifacts/components/Button.jsx'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Button artifact preview</title>
-    <style is:inline>body { margin: 0 }</style>
+    <!-- Match the docs theme before first paint (same origin). Matrix follows the OS otherwise. -->
+    <script is:inline>
+      try {
+        const t = parent !== window && parent.document.documentElement.getAttribute('data-theme')
+        if (t) document.documentElement.setAttribute('data-theme', t)
+      } catch {}
+    </script>
+    <style is:inline>
+      html { color-scheme: light dark }
+      [data-theme=light] { color-scheme: light }
+      [data-theme=dark] { color-scheme: dark }
+      body { margin: 0 }
+    </style>
   </head>
   <body>
     <ButtonPreview client:load />
