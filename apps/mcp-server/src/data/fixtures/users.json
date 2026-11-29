@@ -1,0 +1,452 @@
+[
+ {
+  "id": "usr_001",
+  "name": "Grace Okafor",
+  "email": "grace.okafor@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Growth",
+  "createdAt": "2026-06-18"
+ },
+ {
+  "id": "usr_002",
+  "name": "Ben Moreau",
+  "email": "ben.moreau@example.com",
+  "role": "member",
+  "status": "suspended",
+  "team": "Design",
+  "createdAt": "2025-03-10"
+ },
+ {
+  "id": "usr_003",
+  "name": "Yara Lindqvist",
+  "email": "yara.lindqvist@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-04-14"
+ },
+ {
+  "id": "usr_004",
+  "name": "Wen Okafor",
+  "email": "wen.okafor@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-09-30"
+ },
+ {
+  "id": "usr_005",
+  "name": "Omar Patel",
+  "email": "omar.patel@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2026-07-28"
+ },
+ {
+  "id": "usr_006",
+  "name": "Priya Iyer",
+  "email": "priya.iyer@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Support",
+  "createdAt": "2025-07-18"
+ },
+ {
+  "id": "usr_007",
+  "name": "Jonah Brooks",
+  "email": "jonah.brooks@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2026-01-20"
+ },
+ {
+  "id": "usr_008",
+  "name": "Priya Lindqvist",
+  "email": "priya.lindqvist@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2025-05-25"
+ },
+ {
+  "id": "usr_009",
+  "name": "Kai Reyes",
+  "email": "kai.reyes@example.com",
+  "role": "member",
+  "status": "invited",
+  "team": "Finance",
+  "createdAt": "2026-10-09"
+ },
+ {
+  "id": "usr_010",
+  "name": "Wen Adeyemi",
+  "email": "wen.adeyemi@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2026-09-17"
+ },
+ {
+  "id": "usr_011",
+  "name": "Priya Mensah",
+  "email": "priya.mensah@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Support",
+  "createdAt": "2025-08-14"
+ },
+ {
+  "id": "usr_012",
+  "name": "Quinn Kowalski",
+  "email": "quinn.kowalski@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2025-09-08"
+ },
+ {
+  "id": "usr_013",
+  "name": "Nia Reyes",
+  "email": "nia.reyes@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Support",
+  "createdAt": "2025-06-12"
+ },
+ {
+  "id": "usr_014",
+  "name": "Wen Novak",
+  "email": "wen.novak@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-04-04"
+ },
+ {
+  "id": "usr_015",
+  "name": "Lena Brooks",
+  "email": "lena.brooks@example.com",
+  "role": "admin",
+  "status": "invited",
+  "team": "Finance",
+  "createdAt": "2025-06-26"
+ },
+ {
+  "id": "usr_016",
+  "name": "Tariq Iyer",
+  "email": "tariq.iyer@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-09-23"
+ },
+ {
+  "id": "usr_017",
+  "name": "Chloe Reyes",
+  "email": "chloe.reyes@example.com",
+  "role": "admin",
+  "status": "suspended",
+  "team": "Engineering",
+  "createdAt": "2026-07-25"
+ },
+ {
+  "id": "usr_018",
+  "name": "Jonah Reyes",
+  "email": "jonah.reyes@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Growth",
+  "createdAt": "2026-10-02"
+ },
+ {
+  "id": "usr_019",
+  "name": "Omar Iyer",
+  "email": "omar.iyer@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-10-07"
+ },
+ {
+  "id": "usr_020",
+  "name": "Zoe Haddad",
+  "email": "zoe.haddad@example.com",
+  "role": "member",
+  "status": "suspended",
+  "team": "Engineering",
+  "createdAt": "2026-04-18"
+ },
+ {
+  "id": "usr_021",
+  "name": "Nia Patel",
+  "email": "nia.patel@example.com",
+  "role": "admin",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2026-09-29"
+ },
+ {
+  "id": "usr_022",
+  "name": "Uma Tanaka",
+  "email": "uma.tanaka@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Support",
+  "createdAt": "2026-07-21"
+ },
+ {
+  "id": "usr_023",
+  "name": "Mateo Kowalski",
+  "email": "mateo.kowalski@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2026-10-31"
+ },
+ {
+  "id": "usr_024",
+  "name": "Lena Iyer",
+  "email": "lena.iyer@example.com",
+  "role": "member",
+  "status": "suspended",
+  "team": "Growth",
+  "createdAt": "2025-07-07"
+ },
+ {
+  "id": "usr_025",
+  "name": "Zoe Okafor",
+  "email": "zoe.okafor@example.com",
+  "role": "member",
+  "status": "invited",
+  "team": "Engineering",
+  "createdAt": "2026-06-05"
+ },
+ {
+  "id": "usr_026",
+  "name": "Jonah Hopper",
+  "email": "jonah.hopper@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2026-03-12"
+ },
+ {
+  "id": "usr_027",
+  "name": "Lena Moreau",
+  "email": "lena.moreau@example.com",
+  "role": "admin",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2026-04-03"
+ },
+ {
+  "id": "usr_028",
+  "name": "Ines Novak",
+  "email": "ines.novak@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-07-05"
+ },
+ {
+  "id": "usr_029",
+  "name": "Elena Iyer",
+  "email": "elena.iyer@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2025-06-27"
+ },
+ {
+  "id": "usr_030",
+  "name": "Lena Silva",
+  "email": "lena.silva@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2026-03-26"
+ },
+ {
+  "id": "usr_031",
+  "name": "Quinn Rossi",
+  "email": "quinn.rossi@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-09-25"
+ },
+ {
+  "id": "usr_032",
+  "name": "Quinn Haddad",
+  "email": "quinn.haddad@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2026-06-06"
+ },
+ {
+  "id": "usr_033",
+  "name": "Victor Sato",
+  "email": "victor.sato@example.com",
+  "role": "member",
+  "status": "invited",
+  "team": "Engineering",
+  "createdAt": "2026-03-03"
+ },
+ {
+  "id": "usr_034",
+  "name": "Wen Nakamura",
+  "email": "wen.nakamura@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2025-04-01"
+ },
+ {
+  "id": "usr_035",
+  "name": "Chloe Patel",
+  "email": "chloe.patel@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2025-09-25"
+ },
+ {
+  "id": "usr_036",
+  "name": "Kai Sato",
+  "email": "kai.sato@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2025-07-07"
+ },
+ {
+  "id": "usr_037",
+  "name": "Uma Silva",
+  "email": "uma.silva@example.com",
+  "role": "member",
+  "status": "invited",
+  "team": "Design",
+  "createdAt": "2025-06-02"
+ },
+ {
+  "id": "usr_038",
+  "name": "Sam Okafor",
+  "email": "sam.okafor@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2026-05-06"
+ },
+ {
+  "id": "usr_039",
+  "name": "Yara Garcia",
+  "email": "yara.garcia@example.com",
+  "role": "admin",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2025-04-22"
+ },
+ {
+  "id": "usr_040",
+  "name": "Hiro Adeyemi",
+  "email": "hiro.adeyemi@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Support",
+  "createdAt": "2026-09-10"
+ },
+ {
+  "id": "usr_041",
+  "name": "Elena Brooks",
+  "email": "elena.brooks@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Support",
+  "createdAt": "2026-06-20"
+ },
+ {
+  "id": "usr_042",
+  "name": "Rosa Tanaka",
+  "email": "rosa.tanaka@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Engineering",
+  "createdAt": "2025-11-11"
+ },
+ {
+  "id": "usr_043",
+  "name": "Rosa Sato",
+  "email": "rosa.sato@example.com",
+  "role": "viewer",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2026-03-03"
+ },
+ {
+  "id": "usr_044",
+  "name": "Nia Iyer",
+  "email": "nia.iyer@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Finance",
+  "createdAt": "2025-10-24"
+ },
+ {
+  "id": "usr_045",
+  "name": "Chloe Moreau",
+  "email": "chloe.moreau@example.com",
+  "role": "member",
+  "status": "invited",
+  "team": "Engineering",
+  "createdAt": "2025-08-07"
+ },
+ {
+  "id": "usr_046",
+  "name": "Lena Hopper",
+  "email": "lena.hopper@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2025-02-21"
+ },
+ {
+  "id": "usr_047",
+  "name": "Priya Garcia",
+  "email": "priya.garcia@example.com",
+  "role": "member",
+  "status": "suspended",
+  "team": "Design",
+  "createdAt": "2026-05-25"
+ },
+ {
+  "id": "usr_048",
+  "name": "Quinn Moreau",
+  "email": "quinn.moreau@example.com",
+  "role": "member",
+  "status": "suspended",
+  "team": "Growth",
+  "createdAt": "2025-06-30"
+ },
+ {
+  "id": "usr_049",
+  "name": "Dev Iyer",
+  "email": "dev.iyer@example.com",
+  "role": "member",
+  "status": "active",
+  "team": "Design",
+  "createdAt": "2026-02-10"
+ },
+ {
+  "id": "usr_050",
+  "name": "Sam Lindqvist",
+  "email": "sam.lindqvist@example.com",
+  "role": "member",
+  "status": "invited",
+  "team": "Finance",
+  "createdAt": "2026-02-27"
+ }
+]

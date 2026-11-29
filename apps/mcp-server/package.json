@@ -1,0 +1,47 @@
+{
+  "name": "mcp-server",
+  "private": true,
+  "type": "module",
+  "description": "Remote MCP server (Cloudflare Workers) serving sample SaaS data, with MCP Apps widgets built from Matrix.",
+  "scripts": {
+    "build": "panda codegen && tsx scripts/build.ts && wrangler deploy --dry-run --outdir dist/worker",
+    "dev": "panda codegen && tsx scripts/build.ts && wrangler dev",
+    "dev:widgets": "panda codegen && vite --config vite.config.ts",
+    "deploy": "wrangler deploy",
+    "fixtures": "tsx scripts/generate-fixtures.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist styled-system src/generated .wrangler .turbo"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@matrix/artifacts": "workspace:*",
+    "@matrix/preset": "workspace:*",
+    "@matrix/react": "workspace:*",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@pandacss/dev": "^2.6.0",
+    "@pandacss/preset-base": "^2.6.0",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "6.3.0",
+    "jsdom": "^31.0.1",
+    "lucide-react": "^1.81.0",
+    "postcss": "^8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "8.4.0",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "^5.1.2",
+    "wrangler": "4.162.0"
+  }
+}

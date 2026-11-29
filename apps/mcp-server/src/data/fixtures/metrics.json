@@ -1,0 +1,632 @@
+[
+ {
+  "date": "2026-08-30",
+  "mrrCents": 18208104,
+  "activeUsers": 3410,
+  "signups": 12,
+  "churned": 2
+ },
+ {
+  "date": "2026-08-31",
+  "mrrCents": 18226784,
+  "activeUsers": 3452,
+  "signups": 46,
+  "churned": 4
+ },
+ {
+  "date": "2026-09-01",
+  "mrrCents": 18270472,
+  "activeUsers": 3504,
+  "signups": 70,
+  "churned": 18
+ },
+ {
+  "date": "2026-09-02",
+  "mrrCents": 18255832,
+  "activeUsers": 3522,
+  "signups": 28,
+  "churned": 10
+ },
+ {
+  "date": "2026-09-03",
+  "mrrCents": 18282639,
+  "activeUsers": 3565,
+  "signups": 50,
+  "churned": 7
+ },
+ {
+  "date": "2026-09-04",
+  "mrrCents": 18320059,
+  "activeUsers": 3588,
+  "signups": 35,
+  "churned": 12
+ },
+ {
+  "date": "2026-09-05",
+  "mrrCents": 18311366,
+  "activeUsers": 3592,
+  "signups": 9,
+  "churned": 5
+ },
+ {
+  "date": "2026-09-06",
+  "mrrCents": 18316234,
+  "activeUsers": 3597,
+  "signups": 9,
+  "churned": 4
+ },
+ {
+  "date": "2026-09-07",
+  "mrrCents": 18354098,
+  "activeUsers": 3637,
+  "signups": 44,
+  "churned": 4
+ },
+ {
+  "date": "2026-09-08",
+  "mrrCents": 18390073,
+  "activeUsers": 3690,
+  "signups": 58,
+  "churned": 5
+ },
+ {
+  "date": "2026-09-09",
+  "mrrCents": 18393052,
+  "activeUsers": 3723,
+  "signups": 51,
+  "churned": 18
+ },
+ {
+  "date": "2026-09-10",
+  "mrrCents": 18561549,
+  "activeUsers": 3785,
+  "signups": 67,
+  "churned": 5
+ },
+ {
+  "date": "2026-09-11",
+  "mrrCents": 18568024,
+  "activeUsers": 3838,
+  "signups": 63,
+  "churned": 10
+ },
+ {
+  "date": "2026-09-12",
+  "mrrCents": 18568729,
+  "activeUsers": 3845,
+  "signups": 13,
+  "churned": 6
+ },
+ {
+  "date": "2026-09-13",
+  "mrrCents": 18580563,
+  "activeUsers": 3864,
+  "signups": 25,
+  "churned": 6
+ },
+ {
+  "date": "2026-09-14",
+  "mrrCents": 18668178,
+  "activeUsers": 3911,
+  "signups": 49,
+  "churned": 2
+ },
+ {
+  "date": "2026-09-15",
+  "mrrCents": 18776135,
+  "activeUsers": 3954,
+  "signups": 45,
+  "churned": 2
+ },
+ {
+  "date": "2026-09-16",
+  "mrrCents": 18917006,
+  "activeUsers": 4013,
+  "signups": 62,
+  "churned": 3
+ },
+ {
+  "date": "2026-09-17",
+  "mrrCents": 18986774,
+  "activeUsers": 4045,
+  "signups": 44,
+  "churned": 12
+ },
+ {
+  "date": "2026-09-18",
+  "mrrCents": 18994766,
+  "activeUsers": 4069,
+  "signups": 30,
+  "churned": 6
+ },
+ {
+  "date": "2026-09-19",
+  "mrrCents": 19037625,
+  "activeUsers": 4088,
+  "signups": 21,
+  "churned": 2
+ },
+ {
+  "date": "2026-09-20",
+  "mrrCents": 19049767,
+  "activeUsers": 4101,
+  "signups": 15,
+  "churned": 2
+ },
+ {
+  "date": "2026-09-21",
+  "mrrCents": 19046262,
+  "activeUsers": 4144,
+  "signups": 59,
+  "churned": 16
+ },
+ {
+  "date": "2026-09-22",
+  "mrrCents": 19085051,
+  "activeUsers": 4171,
+  "signups": 32,
+  "churned": 5
+ },
+ {
+  "date": "2026-09-23",
+  "mrrCents": 19045415,
+  "activeUsers": 4180,
+  "signups": 27,
+  "churned": 18
+ },
+ {
+  "date": "2026-09-24",
+  "mrrCents": 19124352,
+  "activeUsers": 4229,
+  "signups": 60,
+  "churned": 11
+ },
+ {
+  "date": "2026-09-25",
+  "mrrCents": 19196359,
+  "activeUsers": 4266,
+  "signups": 48,
+  "churned": 11
+ },
+ {
+  "date": "2026-09-26",
+  "mrrCents": 19192399,
+  "activeUsers": 4273,
+  "signups": 12,
+  "churned": 5
+ },
+ {
+  "date": "2026-09-27",
+  "mrrCents": 19181979,
+  "activeUsers": 4276,
+  "signups": 10,
+  "churned": 7
+ },
+ {
+  "date": "2026-09-28",
+  "mrrCents": 19170657,
+  "activeUsers": 4285,
+  "signups": 27,
+  "churned": 18
+ },
+ {
+  "date": "2026-09-29",
+  "mrrCents": 19197144,
+  "activeUsers": 4315,
+  "signups": 39,
+  "churned": 9
+ },
+ {
+  "date": "2026-09-30",
+  "mrrCents": 19227868,
+  "activeUsers": 4373,
+  "signups": 66,
+  "churned": 8
+ },
+ {
+  "date": "2026-10-01",
+  "mrrCents": 19226446,
+  "activeUsers": 4405,
+  "signups": 42,
+  "churned": 10
+ },
+ {
+  "date": "2026-10-02",
+  "mrrCents": 19193337,
+  "activeUsers": 4425,
+  "signups": 37,
+  "churned": 17
+ },
+ {
+  "date": "2026-10-03",
+  "mrrCents": 19181377,
+  "activeUsers": 4427,
+  "signups": 9,
+  "churned": 7
+ },
+ {
+  "date": "2026-10-04",
+  "mrrCents": 19164225,
+  "activeUsers": 4427,
+  "signups": 8,
+  "churned": 8
+ },
+ {
+  "date": "2026-10-05",
+  "mrrCents": 19172172,
+  "activeUsers": 4450,
+  "signups": 27,
+  "churned": 4
+ },
+ {
+  "date": "2026-10-06",
+  "mrrCents": 19271232,
+  "activeUsers": 4501,
+  "signups": 69,
+  "churned": 18
+ },
+ {
+  "date": "2026-10-07",
+  "mrrCents": 19298099,
+  "activeUsers": 4530,
+  "signups": 42,
+  "churned": 13
+ },
+ {
+  "date": "2026-10-08",
+  "mrrCents": 19297387,
+  "activeUsers": 4554,
+  "signups": 40,
+  "churned": 16
+ },
+ {
+  "date": "2026-10-09",
+  "mrrCents": 19294599,
+  "activeUsers": 4592,
+  "signups": 54,
+  "churned": 16
+ },
+ {
+  "date": "2026-10-10",
+  "mrrCents": 19334644,
+  "activeUsers": 4611,
+  "signups": 21,
+  "churned": 2
+ },
+ {
+  "date": "2026-10-11",
+  "mrrCents": 19365637,
+  "activeUsers": 4622,
+  "signups": 19,
+  "churned": 8
+ },
+ {
+  "date": "2026-10-12",
+  "mrrCents": 19517632,
+  "activeUsers": 4678,
+  "signups": 59,
+  "churned": 3
+ },
+ {
+  "date": "2026-10-13",
+  "mrrCents": 19604392,
+  "activeUsers": 4714,
+  "signups": 45,
+  "churned": 9
+ },
+ {
+  "date": "2026-10-14",
+  "mrrCents": 19676296,
+  "activeUsers": 4750,
+  "signups": 43,
+  "churned": 7
+ },
+ {
+  "date": "2026-10-15",
+  "mrrCents": 19723646,
+  "activeUsers": 4781,
+  "signups": 47,
+  "churned": 16
+ },
+ {
+  "date": "2026-10-16",
+  "mrrCents": 19840061,
+  "activeUsers": 4823,
+  "signups": 59,
+  "churned": 17
+ },
+ {
+  "date": "2026-10-17",
+  "mrrCents": 19844534,
+  "activeUsers": 4834,
+  "signups": 18,
+  "churned": 7
+ },
+ {
+  "date": "2026-10-18",
+  "mrrCents": 19851078,
+  "activeUsers": 4841,
+  "signups": 10,
+  "churned": 3
+ },
+ {
+  "date": "2026-10-19",
+  "mrrCents": 20002226,
+  "activeUsers": 4899,
+  "signups": 64,
+  "churned": 6
+ },
+ {
+  "date": "2026-10-20",
+  "mrrCents": 20089324,
+  "activeUsers": 4943,
+  "signups": 55,
+  "churned": 11
+ },
+ {
+  "date": "2026-10-21",
+  "mrrCents": 20085071,
+  "activeUsers": 4962,
+  "signups": 33,
+  "churned": 14
+ },
+ {
+  "date": "2026-10-22",
+  "mrrCents": 20125710,
+  "activeUsers": 4989,
+  "signups": 34,
+  "churned": 7
+ },
+ {
+  "date": "2026-10-23",
+  "mrrCents": 20189123,
+  "activeUsers": 5028,
+  "signups": 49,
+  "churned": 10
+ },
+ {
+  "date": "2026-10-24",
+  "mrrCents": 20187011,
+  "activeUsers": 5036,
+  "signups": 15,
+  "churned": 7
+ },
+ {
+  "date": "2026-10-25",
+  "mrrCents": 20181627,
+  "activeUsers": 5052,
+  "signups": 22,
+  "churned": 6
+ },
+ {
+  "date": "2026-10-26",
+  "mrrCents": 20255778,
+  "activeUsers": 5108,
+  "signups": 67,
+  "churned": 11
+ },
+ {
+  "date": "2026-10-27",
+  "mrrCents": 20429115,
+  "activeUsers": 5170,
+  "signups": 65,
+  "churned": 3
+ },
+ {
+  "date": "2026-10-28",
+  "mrrCents": 20466304,
+  "activeUsers": 5193,
+  "signups": 31,
+  "churned": 8
+ },
+ {
+  "date": "2026-10-29",
+  "mrrCents": 20502010,
+  "activeUsers": 5217,
+  "signups": 42,
+  "churned": 18
+ },
+ {
+  "date": "2026-10-30",
+  "mrrCents": 20556993,
+  "activeUsers": 5246,
+  "signups": 42,
+  "churned": 13
+ },
+ {
+  "date": "2026-10-31",
+  "mrrCents": 20608809,
+  "activeUsers": 5264,
+  "signups": 24,
+  "churned": 6
+ },
+ {
+  "date": "2026-11-01",
+  "mrrCents": 20596325,
+  "activeUsers": 5265,
+  "signups": 9,
+  "churned": 8
+ },
+ {
+  "date": "2026-11-02",
+  "mrrCents": 20623436,
+  "activeUsers": 5295,
+  "signups": 47,
+  "churned": 17
+ },
+ {
+  "date": "2026-11-03",
+  "mrrCents": 20684951,
+  "activeUsers": 5322,
+  "signups": 45,
+  "churned": 18
+ },
+ {
+  "date": "2026-11-04",
+  "mrrCents": 20716689,
+  "activeUsers": 5357,
+  "signups": 42,
+  "churned": 7
+ },
+ {
+  "date": "2026-11-05",
+  "mrrCents": 20701286,
+  "activeUsers": 5374,
+  "signups": 29,
+  "churned": 12
+ },
+ {
+  "date": "2026-11-06",
+  "mrrCents": 20744502,
+  "activeUsers": 5418,
+  "signups": 57,
+  "churned": 13
+ },
+ {
+  "date": "2026-11-07",
+  "mrrCents": 20739624,
+  "activeUsers": 5429,
+  "signups": 16,
+  "churned": 5
+ },
+ {
+  "date": "2026-11-08",
+  "mrrCents": 20734488,
+  "activeUsers": 5435,
+  "signups": 14,
+  "churned": 8
+ },
+ {
+  "date": "2026-11-09",
+  "mrrCents": 20795470,
+  "activeUsers": 5493,
+  "signups": 61,
+  "churned": 3
+ },
+ {
+  "date": "2026-11-10",
+  "mrrCents": 20856680,
+  "activeUsers": 5518,
+  "signups": 30,
+  "churned": 5
+ },
+ {
+  "date": "2026-11-11",
+  "mrrCents": 20936694,
+  "activeUsers": 5572,
+  "signups": 59,
+  "churned": 5
+ },
+ {
+  "date": "2026-11-12",
+  "mrrCents": 21015438,
+  "activeUsers": 5600,
+  "signups": 36,
+  "churned": 8
+ },
+ {
+  "date": "2026-11-13",
+  "mrrCents": 21036561,
+  "activeUsers": 5616,
+  "signups": 33,
+  "churned": 17
+ },
+ {
+  "date": "2026-11-14",
+  "mrrCents": 21050407,
+  "activeUsers": 5627,
+  "signups": 17,
+  "churned": 6
+ },
+ {
+  "date": "2026-11-15",
+  "mrrCents": 21058593,
+  "activeUsers": 5643,
+  "signups": 23,
+  "churned": 7
+ },
+ {
+  "date": "2026-11-16",
+  "mrrCents": 21091399,
+  "activeUsers": 5657,
+  "signups": 32,
+  "churned": 18
+ },
+ {
+  "date": "2026-11-17",
+  "mrrCents": 21158767,
+  "activeUsers": 5684,
+  "signups": 43,
+  "churned": 16
+ },
+ {
+  "date": "2026-11-18",
+  "mrrCents": 21161873,
+  "activeUsers": 5711,
+  "signups": 43,
+  "churned": 16
+ },
+ {
+  "date": "2026-11-19",
+  "mrrCents": 21269587,
+  "activeUsers": 5748,
+  "signups": 46,
+  "churned": 9
+ },
+ {
+  "date": "2026-11-20",
+  "mrrCents": 21264930,
+  "activeUsers": 5763,
+  "signups": 28,
+  "churned": 13
+ },
+ {
+  "date": "2026-11-21",
+  "mrrCents": 21278897,
+  "activeUsers": 5780,
+  "signups": 20,
+  "churned": 3
+ },
+ {
+  "date": "2026-11-22",
+  "mrrCents": 21290187,
+  "activeUsers": 5788,
+  "signups": 15,
+  "churned": 7
+ },
+ {
+  "date": "2026-11-23",
+  "mrrCents": 21357069,
+  "activeUsers": 5845,
+  "signups": 66,
+  "churned": 9
+ },
+ {
+  "date": "2026-11-24",
+  "mrrCents": 21426831,
+  "activeUsers": 5909,
+  "signups": 66,
+  "churned": 2
+ },
+ {
+  "date": "2026-11-25",
+  "mrrCents": 21523615,
+  "activeUsers": 5964,
+  "signups": 67,
+  "churned": 12
+ },
+ {
+  "date": "2026-11-26",
+  "mrrCents": 21549655,
+  "activeUsers": 5979,
+  "signups": 26,
+  "churned": 11
+ },
+ {
+  "date": "2026-11-27",
+  "mrrCents": 21630451,
+  "activeUsers": 6036,
+  "signups": 59,
+  "churned": 2
+ }
+]

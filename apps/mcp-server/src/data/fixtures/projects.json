@@ -1,0 +1,224 @@
+[
+ {
+  "id": "prj_001",
+  "name": "Atlas redesign",
+  "status": "paused",
+  "ownerId": "usr_031",
+  "memberIds": [
+   "usr_031",
+   "usr_013",
+   "usr_045",
+   "usr_015",
+   "usr_018",
+   "usr_032",
+   "usr_038"
+  ],
+  "progress": 91,
+  "budgetCents": 9300000,
+  "spentCents": 7045593,
+  "startDate": "2026-09-27",
+  "dueDate": "2026-12-26"
+ },
+ {
+  "id": "prj_002",
+  "name": "Billing v2",
+  "status": "active",
+  "ownerId": "usr_011",
+  "memberIds": [
+   "usr_011",
+   "usr_005",
+   "usr_004",
+   "usr_022",
+   "usr_035",
+   "usr_034"
+  ],
+  "progress": 33,
+  "budgetCents": 13400000,
+  "spentCents": 3179324,
+  "startDate": "2026-06-02",
+  "dueDate": "2027-01-19"
+ },
+ {
+  "id": "prj_003",
+  "name": "Checkout speedup",
+  "status": "active",
+  "ownerId": "usr_028",
+  "memberIds": [
+   "usr_028",
+   "usr_015",
+   "usr_008"
+  ],
+  "progress": 23,
+  "budgetCents": 17400000,
+  "spentCents": 5036994,
+  "startDate": "2026-09-03",
+  "dueDate": "2027-03-01"
+ },
+ {
+  "id": "prj_004",
+  "name": "Dark mode",
+  "status": "paused",
+  "ownerId": "usr_009",
+  "memberIds": [
+   "usr_009",
+   "usr_006",
+   "usr_041",
+   "usr_044",
+   "usr_031",
+   "usr_046",
+   "usr_030"
+  ],
+  "progress": 80,
+  "budgetCents": 16500000,
+  "spentCents": 10509525,
+  "startDate": "2026-07-26",
+  "dueDate": "2027-03-25"
+ },
+ {
+  "id": "prj_005",
+  "name": "Enterprise SSO",
+  "status": "paused",
+  "ownerId": "usr_047",
+  "memberIds": [
+   "usr_047",
+   "usr_029",
+   "usr_049",
+   "usr_010"
+  ],
+  "progress": 12,
+  "budgetCents": 14000000,
+  "spentCents": 2049674,
+  "startDate": "2026-07-10",
+  "dueDate": "2027-01-25"
+ },
+ {
+  "id": "prj_006",
+  "name": "Fraud signals",
+  "status": "active",
+  "ownerId": "usr_016",
+  "memberIds": [
+   "usr_016",
+   "usr_045",
+   "usr_030",
+   "usr_014"
+  ],
+  "progress": 32,
+  "budgetCents": 10700000,
+  "spentCents": 2876357,
+  "startDate": "2026-05-15",
+  "dueDate": "2027-02-01"
+ },
+ {
+  "id": "prj_007",
+  "name": "Growth experiments",
+  "status": "active",
+  "ownerId": "usr_024",
+  "memberIds": [
+   "usr_024",
+   "usr_019",
+   "usr_023",
+   "usr_038",
+   "usr_029",
+   "usr_013",
+   "usr_050",
+   "usr_021"
+  ],
+  "progress": 51,
+  "budgetCents": 17000000,
+  "spentCents": 10983598,
+  "startDate": "2026-10-02",
+  "dueDate": "2026-12-16"
+ },
+ {
+  "id": "prj_008",
+  "name": "Help center",
+  "status": "completed",
+  "ownerId": "usr_001",
+  "memberIds": [
+   "usr_001",
+   "usr_004",
+   "usr_046",
+   "usr_044",
+   "usr_050",
+   "usr_032"
+  ],
+  "progress": 100,
+  "budgetCents": 10300000,
+  "spentCents": 11845000,
+  "startDate": "2026-10-27",
+  "dueDate": "2026-10-23"
+ },
+ {
+  "id": "prj_009",
+  "name": "iOS widgets",
+  "status": "completed",
+  "ownerId": "usr_001",
+  "memberIds": [
+   "usr_001",
+   "usr_042",
+   "usr_011",
+   "usr_034",
+   "usr_035",
+   "usr_030",
+   "usr_029"
+  ],
+  "progress": 100,
+  "budgetCents": 7600000,
+  "spentCents": 6841572,
+  "startDate": "2026-05-25",
+  "dueDate": "2026-10-31"
+ },
+ {
+  "id": "prj_010",
+  "name": "Journey analytics",
+  "status": "active",
+  "ownerId": "usr_014",
+  "memberIds": [
+   "usr_014",
+   "usr_044",
+   "usr_016",
+   "usr_050",
+   "usr_029"
+  ],
+  "progress": 7,
+  "budgetCents": 5200000,
+  "spentCents": 434469,
+  "startDate": "2026-07-06",
+  "dueDate": "2026-12-27"
+ },
+ {
+  "id": "prj_011",
+  "name": "Knowledge base search",
+  "status": "active",
+  "ownerId": "usr_013",
+  "memberIds": [
+   "usr_013",
+   "usr_043",
+   "usr_008"
+  ],
+  "progress": 16,
+  "budgetCents": 4600000,
+  "spentCents": 866924,
+  "startDate": "2026-07-08",
+  "dueDate": "2027-01-05"
+ },
+ {
+  "id": "prj_012",
+  "name": "Localization",
+  "status": "active",
+  "ownerId": "usr_016",
+  "memberIds": [
+   "usr_016",
+   "usr_017",
+   "usr_042",
+   "usr_005",
+   "usr_011",
+   "usr_002"
+  ],
+  "progress": 17,
+  "budgetCents": 16300000,
+  "spentCents": 3382048,
+  "startDate": "2026-05-28",
+  "dueDate": "2026-12-20"
+ }
+]
